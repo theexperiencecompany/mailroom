@@ -388,7 +388,8 @@ export const cloudflare: ProviderAdapter = {
     const { emailComplaintsAdaptiveGroups: groups } = await query(
       context,
       COMPLAINTS_QUERY,
-      { from: day(Math.max(since, context.now() - HISTORY)), to: day(context.now()) },
+      // Counted from midnight of the first day, so a day less keeps it inside the history.
+      { from: day(Math.max(since, context.now() - HISTORY + DAY)), to: day(context.now()) },
       z.object({
         emailComplaintsAdaptiveGroups: z.array(
           z.object({

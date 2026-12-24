@@ -145,6 +145,20 @@ describe("syncing", () => {
     expect((error.get("domains") as { error_message: string }).error_message).toContain("Zone");
   });
 
+  test("asks for spam reports from a first day Cloudflare still answers for", async () => {
+    const spans: number[] = [];
+    const { id, engine } = connect((query, { from = "" }) => {
+      if (!query.includes("Complaints")) return events([]);
+      // Cloudflare counts from the start of the first day, and refuses more than 31 days.
+      spans.push((NOW - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+      return noComplaints;
+    });
+    await engine.sync(id);
+    expect(spans).toHaveLength(1);
+    expect(spans[0]).toBeLessThanOrEqual(31);
+    expect(spans[0]).toBeGreaterThan(29);
+  });
+
   test("covers every day once, and overlapping reads never count an event twice", async () => {
     const seen: string[] = [];
     const { db, id, engine } = connect((query, { from = "", to = "" }) => {
