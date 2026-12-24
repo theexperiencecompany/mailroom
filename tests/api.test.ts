@@ -96,3 +96,18 @@ describe("other websites cannot reach the server", () => {
     expect(reply.status).toBe(415);
   });
 });
+
+test("behind a private proxy, only the address it was given is let in", async () => {
+  const app = new Hono()
+    .use(guard(4180, "https://box.tail.example:8443"))
+    .get("/", (c) => c.text("in"));
+  const status = async (host: string, origin?: string) =>
+    (await app.request("/", { headers: { host, ...(origin && { origin }) } })).status;
+  expect(await status("box.tail.example:8443")).toBe(200);
+  expect(await status("box.tail.example:8443", "https://box.tail.example:8443")).toBe(200);
+  expect(await status("127.0.0.1:4180", "http://127.0.0.1:4180")).toBe(200);
+  expect(await status("box.tail.example:8443", "http://box.tail.example:8443")).toBe(403);
+  expect(await status("box.tail.example:8443", "https://evil.example")).toBe(403);
+  expect(await status("box.tail.example")).toBe(403);
+  expect(await status("evil.example")).toBe(403);
+});

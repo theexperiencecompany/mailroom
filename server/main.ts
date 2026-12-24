@@ -23,7 +23,7 @@ const live = createWorkspace({
 });
 
 const app = new Hono();
-app.use(guard(PORT));
+app.use(guard(PORT, process.env.MAILROOM_URL));
 app.route("/api", createApi(live));
 
 // Built on the first visit, so a normal start does no extra work.

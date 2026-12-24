@@ -63,6 +63,34 @@ The Amazon SES adapter is written and tested against AWS's documented formats. I
 
 Everything is in `data/mailroom.db`. Copy the folder to back it up, or delete it to start again. `MAILROOM_DATA` moves the folder and `MAILROOM_PORT` changes the port.
 
+## Keep it running on a server
+
+Mailroom has no login, so anyone who can open it can read your email. Put it on a private network such as [Tailscale](https://tailscale.com), never on the open internet. `MAILROOM_URL` is the address you will open it at, and requests for any other are refused.
+
+```ini
+# ~/.config/systemd/user/mailroom.service
+[Unit]
+Description=Mailroom
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/mailroom
+Environment=MAILROOM_URL=https://my-server.my-tailnet.ts.net:4180
+ExecStart=/usr/bin/env pnpm start
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target
+```
+
+```sh
+systemctl --user enable --now mailroom
+tailscale serve --bg --https=4180 http://127.0.0.1:4180
+```
+
 ## Add a provider
 
 Write one file in `server/providers/` that exports a `ProviderAdapter`, and add it to `server/providers/registry.ts`. The adapter says what the provider can report, which fields its connect form has, and how to turn its answers into emails, events, domains and blocked addresses. The pages read that and need no change. `resend.ts` is a good one to copy.
