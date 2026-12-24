@@ -1,0 +1,107 @@
+.tile {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  padding: var(--gap);
+  border-radius: var(--round);
+}
+
+.row {
+  --size: 32px;
+  --round: 10px;
+  --gap: 2.5px;
+}
+
+.hero {
+  --size: 80px;
+  --round: 24px;
+  --gap: 5px;
+}
+
+/* The bezel: a hairline lit from above. */
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    light-dark(rgb(15 20 30 / 10%), rgb(255 255 255 / 60%)),
+    light-dark(rgb(15 20 30 / 14%), rgb(255 255 255 / 18%)) 48%,
+    light-dark(rgb(15 20 30 / 20%), rgb(255 255 255 / 32%))
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.glass {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--round) - var(--gap));
+  background:
+    radial-gradient(
+      90% 80% at 50% 112%,
+      light-dark(
+        color-mix(in oklab, var(--tone) 34%, transparent),
+        color-mix(in oklab, var(--tone) 78%, transparent)
+      ),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      light-dark(
+        color-mix(in oklab, var(--tone) 7%, #ffffff),
+        color-mix(in oklab, var(--tone) 13%, #0a0b0c)
+      ),
+      light-dark(
+        color-mix(in oklab, var(--tone) 22%, #ffffff),
+        color-mix(in oklab, var(--tone) 40%, #050606)
+      )
+    );
+  box-shadow:
+    inset 0 0 0 0.5px light-dark(rgb(255 255 255 / 60%), rgb(255 255 255 / 9%)),
+    inset 0 1px 0 0 light-dark(rgb(255 255 255 / 90%), rgb(255 255 255 / 20%));
+  color: light-dark(
+    color-mix(in oklab, var(--tone-ink), #000000 8%),
+    color-mix(in oklab, var(--tone), #ffffff 74%)
+  );
+}
+
+.glass svg {
+  position: relative;
+  filter: drop-shadow(
+    0 0 5px light-dark(transparent, color-mix(in oklab, var(--tone), transparent 35%))
+  );
+}
+
+/* The large one shows its grain. */
+.hero .glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(light-dark(rgb(255 255 255 / 65%), rgb(255 255 255 / 9%)) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      light-dark(rgb(255 255 255 / 65%), rgb(255 255 255 / 9%)) 1px,
+      transparent 1px
+    );
+  background-position: 50% 50%;
+  background-size: 10px 10px;
+  mask: radial-gradient(75% 75% at 50% 100%, #000, transparent);
+}
+
+.hero .glass svg {
+  filter: drop-shadow(
+    0 0 14px light-dark(transparent, color-mix(in oklab, var(--tone), transparent 30%))
+  );
+}

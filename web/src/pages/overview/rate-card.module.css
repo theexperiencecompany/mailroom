@@ -1,0 +1,50 @@
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px 14px 0 24px;
+}
+
+.missing {
+  color: var(--ink-3);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.chart {
+  padding: 28px 16px 0 24px;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 8px 12px 8px 24px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.foot a {
+  margin-left: auto;
+}
+
+.limit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.limit::before {
+  content: "";
+  width: 14px;
+  border-top: 2px dotted var(--amber);
+}
+
+.partial {
+  text-decoration: underline dashed var(--line-strong);
+  text-underline-offset: 4px;
+}

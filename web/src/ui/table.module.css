@@ -1,0 +1,60 @@
+/* Every table: a filled bar of headings, then rows with a hairline between them. */
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(th, td) {
+  height: 56px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table thead th {
+  height: 32px;
+  border-bottom: 0;
+  background: var(--fill);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.table thead th:first-child {
+  border-radius: 12px 0 0 12px;
+}
+
+.table thead th:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+.number,
+.table .number {
+  text-align: right;
+}
+
+/* A name that opens something. */
+.link {
+  text-decoration: underline dashed var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 160ms var(--ease);
+}
+
+.link:hover,
+tr:hover .link {
+  text-decoration-color: var(--ink-3);
+}
+
+.quiet {
+  color: var(--ink-3);
+}

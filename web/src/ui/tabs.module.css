@@ -1,0 +1,25 @@
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: -4px 0 20px;
+}
+
+.tabs a {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--ink-2);
+  font-weight: 500;
+  transition: background-color 120ms var(--ease);
+}
+
+.tabs a:hover {
+  color: var(--ink);
+}
+
+.tabs a[aria-current="page"] {
+  background: var(--fill);
+  color: var(--ink);
+}

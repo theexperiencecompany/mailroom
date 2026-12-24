@@ -1,0 +1,154 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px 72px;
+  align-items: start;
+}
+
+.guide {
+  padding: 20px 24px 24px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding-right: 6px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--control);
+  transition:
+    border-color 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+
+.input:hover {
+  border-color: var(--edge-hover);
+}
+
+.input:focus-within {
+  border-color: color-mix(in oklab, var(--focus) 70%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 20%, transparent);
+}
+
+.input[data-wrong] {
+  border-color: color-mix(in oklab, var(--red) 70%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--red) 18%, transparent);
+}
+
+.input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  font: 13px / 20px var(--mono);
+  outline: none;
+}
+
+.input button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--ink-3);
+}
+
+.input button:hover {
+  background: var(--control-hover);
+  color: var(--ink);
+}
+
+.hint {
+  margin-top: 6px;
+  color: var(--red-ink);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.error {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--red-wash);
+  color: var(--red-ink);
+}
+
+.error strong {
+  font-weight: 600;
+}
+
+.promise {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 8px;
+  margin-top: 24px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 19px;
+  text-wrap: pretty;
+}
+
+.promise svg {
+  margin-top: 2px;
+}
+
+.steps {
+  margin: 12px 0 18px;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding: 0 0 12px 26px;
+  color: var(--ink-2);
+  counter-increment: step;
+  text-wrap: pretty;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.snippet {
+  margin-top: 24px;
+}
+
+.snippet > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.snippet pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--control);
+  font: 12px / 18px var(--mono);
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 480px);
+  }
+}

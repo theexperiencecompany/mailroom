@@ -1,0 +1,106 @@
+.ground {
+  margin-top: 10px;
+  overflow-x: auto;
+  border-radius: 18px;
+  background-image: radial-gradient(
+    circle,
+    light-dark(rgb(15 20 30 / 17%), rgb(222 232 245 / 17%)) 0.8px,
+    transparent 1.1px
+  );
+  background-position: 4px 4px;
+  background-size: 8px 8px;
+}
+
+.trail {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  padding: 28px 12px 26px;
+  background: linear-gradient(90deg, transparent 70%, var(--canvas));
+}
+
+.event {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160px;
+}
+
+/* The line back to the step before. */
+.event:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  right: calc(50% + 20px);
+  width: 120px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.wait {
+  position: absolute;
+  top: 11px;
+  left: 0;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--canvas);
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, light-dark(#ffffff, #1d1f22), light-dark(#f6f7f8, #0d0e10));
+  box-shadow:
+    0 0 0 1px var(--edge),
+    inset 0 1px 0 light-dark(#ffffff, rgb(255 255 255 / 9%)),
+    0 6px 14px -6px light-dark(rgb(15 20 30 / 16%), #000000);
+  color: var(--tone-ink);
+}
+
+/* The words sit on clear ground, not on the dots. */
+.badge,
+.when,
+.detail {
+  background: var(--canvas);
+}
+
+.badge {
+  border-radius: 8px;
+}
+
+.when,
+.detail {
+  max-width: 148px;
+  padding: 0 5px;
+  border-radius: 5px;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.when {
+  margin-top: 7px;
+}
+
+.detail {
+  margin-top: 3px;
+  color: var(--ink-3);
+}
+
+.rough {
+  text-decoration: underline dashed var(--line-strong);
+  text-underline-offset: 3px;
+}

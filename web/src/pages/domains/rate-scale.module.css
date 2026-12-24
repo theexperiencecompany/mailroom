@@ -1,0 +1,48 @@
+.scale {
+  padding: 18px 24px 20px;
+}
+
+.track {
+  position: relative;
+  height: 6px;
+  margin: 24px 0 34px;
+  border-radius: 3px;
+  background: var(--fill-hover);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  min-width: 6px;
+  border-radius: 3px;
+  background: var(--tone);
+}
+
+.limit {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--amber);
+  box-shadow: 0 0 0 3px var(--canvas);
+}
+
+.limit span {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.scale p {
+  min-height: 18px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 18px;
+}

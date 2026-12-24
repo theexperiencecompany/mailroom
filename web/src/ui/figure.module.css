@@ -1,0 +1,56 @@
+.figure {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+
+.value {
+  font-size: 36px;
+  line-height: 42px;
+  font-weight: 380;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.aside {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.change[data-good="true"] {
+  color: var(--green-ink);
+}
+
+.change[data-good="false"] {
+  color: var(--red-ink);
+}

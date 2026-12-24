@@ -1,0 +1,114 @@
+.panel {
+  display: flex;
+  max-width: none;
+}
+
+.presets {
+  display: flex;
+  flex-direction: column;
+  width: 172px;
+  padding: 6px;
+  border-right: 1px solid var(--line);
+}
+
+.preset {
+  width: 100%;
+  text-align: left;
+}
+
+.preset:hover {
+  background: var(--raised-hover);
+  color: var(--ink);
+}
+
+.calendar {
+  padding: 8px 14px 12px;
+}
+
+.month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -6px 4px;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 34px);
+  row-gap: 2px;
+  /* Always six weeks tall, so changing month moves nothing. */
+  grid-auto-rows: 32px;
+  height: 236px;
+  font-variant-numeric: tabular-nums;
+}
+
+.weekday {
+  align-self: center;
+  color: var(--ink-3);
+  font-size: 12px;
+  text-align: center;
+}
+
+.day {
+  position: relative;
+  font-size: 13px;
+}
+
+.day span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.day:disabled {
+  color: var(--ink-3);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.day[data-inside="true"] {
+  background: var(--raised-hover);
+}
+
+.day[data-start="true"] {
+  border-radius: 9px 0 0 9px;
+}
+
+.day[data-end="true"] {
+  border-radius: 0 9px 9px 0;
+}
+
+.day[data-start="true"][data-end="true"] {
+  border-radius: 9px;
+}
+
+.day[data-edge="true"] span {
+  background: var(--solid);
+  color: var(--on-solid);
+  font-weight: 600;
+}
+
+.day[data-edge="false"]:hover:not(:disabled) span {
+  background: var(--fill-hover);
+}
+
+.hint {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@media (max-width: 480px) {
+  .panel {
+    flex-direction: column;
+  }
+
+  .presets {
+    width: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}

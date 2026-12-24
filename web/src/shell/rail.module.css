@@ -1,0 +1,195 @@
+.rail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 0 16px 16px;
+  border-right: 1px solid var(--line);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 12px 0 8px;
+}
+
+.search,
+.link,
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--ink-2);
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+
+.search {
+  padding: 0 6px 0 11px;
+  border: 1px solid var(--edge);
+  background: var(--control);
+  text-align: left;
+}
+
+.search:hover {
+  border-color: var(--edge-hover);
+  color: var(--ink);
+}
+
+.search .label {
+  flex: 1;
+}
+
+.nav {
+  display: grid;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+/* The mark is wider than an icon, so it starts earlier to share their centre line. */
+.connection {
+  padding-left: 10px;
+  gap: 8px;
+}
+
+.link:hover,
+.connection:hover {
+  color: var(--ink);
+}
+
+.link[aria-current="page"] {
+  background: var(--fill);
+  color: var(--ink);
+}
+
+.connections {
+  display: grid;
+  gap: 6px;
+  margin-top: 20px;
+  padding-top: 20px;
+}
+
+.connections::before {
+  content: "";
+  height: 1px;
+  margin: -20px 12px 14px;
+  background: var(--line);
+}
+
+.name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.state {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--tone) 18%, transparent);
+}
+
+.connection[data-health="syncing"] .state {
+  animation: pulse 900ms ease-in-out infinite alternate;
+}
+
+.foot {
+  display: flex;
+  gap: 4px;
+  margin-top: auto;
+  padding: 0 4px;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* A slim rail of icons on a small laptop window, a bar along the bottom on a phone. */
+@media (max-width: 1000px) {
+  .rail {
+    align-items: center;
+    padding: 0 8px 16px;
+  }
+
+  .top > * > :last-child,
+  .label,
+  .search kbd,
+  .search > :last-child,
+  .name {
+    display: none;
+  }
+
+  .top {
+    padding: 0;
+  }
+
+  .search,
+  .link,
+  .connection {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .connections::before {
+    margin-inline: 0;
+  }
+
+  .connection {
+    position: relative;
+  }
+
+  .state {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    box-shadow: 0 0 0 2px var(--canvas);
+  }
+
+  .foot {
+    flex-direction: column;
+    padding: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .rail {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    flex-direction: row;
+    justify-content: space-around;
+    height: auto;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    border-right: 0;
+    background: color-mix(in oklab, var(--canvas) 86%, transparent);
+    backdrop-filter: blur(16px);
+  }
+
+  .top,
+  .connections,
+  .foot {
+    display: none;
+  }
+
+  .search {
+    border-color: transparent;
+    background: none;
+  }
+
+  .nav {
+    display: contents;
+  }
+}

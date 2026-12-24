@@ -1,0 +1,115 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gaps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.gaps button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  text-align: left;
+  transition:
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease);
+}
+
+.gaps button:hover {
+  border-color: var(--line-strong);
+  background: var(--fill);
+}
+
+.gaps button > :nth-child(2) {
+  display: grid;
+  flex: 1;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.gaps strong {
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.gaps button > svg {
+  color: var(--ink-3);
+}
+
+.chip {
+  margin-top: 12px;
+}
+
+.results {
+  margin-top: 24px;
+  transition:
+    opacity 150ms var(--ease),
+    filter 150ms var(--ease);
+}
+
+.results[data-stale] {
+  opacity: 0.5;
+  filter: saturate(0);
+}
+
+.table {
+  min-width: 720px;
+  table-layout: fixed;
+}
+
+.table th:first-child {
+  width: 42%;
+}
+
+.table tbody tr:focus-visible {
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+
+.provider,
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.address {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.copy {
+  display: inline-flex;
+  margin-left: -8px;
+  opacity: 0;
+  transition: opacity 120ms var(--ease);
+}
+
+.table tr:is(:hover, :focus-within, :focus) .copy {
+  opacity: 1;
+}
+
+.when {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+@media (pointer: coarse) {
+  .copy {
+    opacity: 1;
+  }
+}

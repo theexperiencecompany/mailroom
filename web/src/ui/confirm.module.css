@@ -1,0 +1,17 @@
+.dialog {
+  top: 24vh;
+  padding: 24px;
+}
+
+.words {
+  margin-top: 8px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}

@@ -1,0 +1,60 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.main {
+  min-width: 0;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 40px 96px;
+}
+
+.demo {
+  padding: 7px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--amber-wash);
+  color: var(--amber-ink);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.demo strong {
+  font-weight: 550;
+}
+
+.demo a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentcolor 45%, transparent);
+  text-underline-offset: 3px;
+}
+
+.demo a:hover {
+  text-decoration-color: currentcolor;
+}
+
+@media (max-width: 1000px) {
+  .shell {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .page {
+    padding: 28px 24px 72px;
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    display: block;
+  }
+
+  .page {
+    padding: 24px 16px 112px;
+  }
+}

@@ -1,0 +1,31 @@
+import type { RouteObject } from "react-router";
+import { BouncesPage } from "./pages/bounces/bounces-page.tsx";
+import { SuppressedPage } from "./pages/bounces/suppressed-page.tsx";
+import { DomainPage } from "./pages/domains/domain-page.tsx";
+import { DomainsPage } from "./pages/domains/domains-page.tsx";
+import { EmailPage } from "./pages/email/email-page.tsx";
+import { EmailsPage } from "./pages/emails/emails-page.tsx";
+import { NotFound } from "./pages/not-found.tsx";
+import { OverviewPage } from "./pages/overview/overview-page.tsx";
+import { ConnectPage, ReplaceKeyPage } from "./pages/providers/connect-page.tsx";
+import { ProvidersPage } from "./pages/providers/providers-page.tsx";
+import { Shell } from "./shell/shell.tsx";
+
+export const ROUTES: RouteObject[] = [
+  {
+    element: <Shell />,
+    children: [
+      { index: true, element: <OverviewPage /> },
+      { path: "emails", element: <EmailsPage /> },
+      { path: "emails/:id", element: <EmailPage /> },
+      { path: "bounces", element: <BouncesPage /> },
+      { path: "bounces/suppressed", element: <SuppressedPage /> },
+      { path: "domains", element: <DomainsPage /> },
+      { path: "domains/:name", element: <DomainPage /> },
+      { path: "providers", element: <ProvidersPage /> },
+      { path: "providers/connect/:provider", element: <ConnectPage /> },
+      { path: "providers/:connection/key", element: <ReplaceKeyPage /> },
+      { path: "*", element: <NotFound /> },
+    ],
+  },
+];

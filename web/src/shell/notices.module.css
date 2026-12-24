@@ -1,0 +1,27 @@
+.notices {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.notices p {
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: var(--red-wash);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--red) 24%, transparent);
+  color: var(--red-ink);
+}
+
+.notices strong {
+  font-weight: 550;
+}
+
+.notices a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentcolor 45%, transparent);
+  text-underline-offset: 3px;
+}
+
+.notices a:hover {
+  text-decoration-color: currentcolor;
+}

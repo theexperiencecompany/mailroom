@@ -1,0 +1,47 @@
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px 24px;
+  text-align: center;
+}
+
+.state h2 {
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+}
+
+.state p {
+  max-width: 400px;
+  margin-top: 6px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.action {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.skeleton {
+  display: inline-block;
+  flex: none;
+  max-width: 100%;
+  background: var(--fill);
+  animation: breathe 1.6s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.45;
+  }
+}

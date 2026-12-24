@@ -1,0 +1,51 @@
+.field {
+  display: flex;
+  flex: 1 1 220px;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 6px 0 10px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--control);
+  color: var(--ink-3);
+  transition:
+    border-color 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+
+.field:hover {
+  border-color: var(--edge-hover);
+}
+
+.field:focus-within {
+  border-color: color-mix(in oklab, var(--focus) 70%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 20%, transparent);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+}
+
+.field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.field button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+}
+
+.field button:hover {
+  background: var(--fill-hover);
+  color: var(--ink);
+}

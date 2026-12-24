@@ -1,0 +1,39 @@
+.sheet {
+  --dialog-width: 620px;
+
+  top: 14vh;
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 0 24px;
+}
+
+.groups {
+  columns: 2 220px;
+  column-gap: 40px;
+  padding: 12px 24px 24px;
+}
+
+.groups section {
+  margin-bottom: 20px;
+  break-inside: avoid;
+}
+
+.name {
+  padding: 6px 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+}

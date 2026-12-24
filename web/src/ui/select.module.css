@@ -1,0 +1,30 @@
+.trigger {
+  max-width: 220px;
+  padding: 0 8px 0 12px;
+  font-weight: 400;
+}
+
+.trigger[data-active],
+.trigger[data-popup-open] {
+  color: var(--ink);
+}
+
+.trigger[data-popup-open] {
+  border-color: var(--edge-hover);
+  background: var(--control-hover);
+}
+
+.value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chevron {
+  flex: none;
+  color: var(--ink-3);
+  transition: rotate var(--move-menu) var(--ease);
+}
+
+.trigger[data-popup-open] .chevron {
+  rotate: 180deg;
+}

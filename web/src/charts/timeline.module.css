@@ -1,0 +1,84 @@
+.row {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr) 56px;
+}
+
+.label {
+  min-width: 0;
+  padding-right: 24px;
+}
+
+.plot {
+  position: relative;
+  min-width: 0;
+}
+
+.total {
+  align-self: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.columns {
+  display: grid;
+  height: 100%;
+}
+
+.column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.column[data-active] {
+  background: var(--fill);
+}
+
+.ticks {
+  color: var(--ink-3);
+  font-size: 11px;
+}
+
+.ticks > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.tick {
+  flex: none;
+  transition: color 120ms var(--ease);
+}
+
+.ticks > [data-active] .tick {
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .label {
+    grid-column: 1;
+    padding-right: 12px;
+  }
+
+  .plot {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .total {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .tick[data-minor] {
+    display: none;
+  }
+}

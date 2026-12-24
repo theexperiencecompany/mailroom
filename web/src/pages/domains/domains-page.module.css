@@ -1,0 +1,32 @@
+.page {
+  transition: opacity 150ms var(--ease);
+}
+
+.page[data-stale] {
+  opacity: 0.5;
+}
+
+.table {
+  min-width: 900px;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* A setup that is not finished is drawn faded, with the reason on hover. */
+.placements {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.placement {
+  display: inline-flex;
+}
+
+.placement[data-status="pending"],
+.placement[data-status="failed"] {
+  opacity: 0.4;
+}

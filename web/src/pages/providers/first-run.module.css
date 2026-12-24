@@ -1,0 +1,35 @@
+.page {
+  max-width: 480px;
+  margin: 9vh auto 0;
+}
+
+.page h1 {
+  margin-top: 28px;
+}
+
+.intro {
+  margin: 10px 0 28px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.page ul {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.demo {
+  margin-top: 28px;
+  color: var(--ink-2);
+}
+
+.demo a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.demo a:hover {
+  text-decoration-color: currentcolor;
+}

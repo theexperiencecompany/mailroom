@@ -1,0 +1,40 @@
+.findings {
+  padding: 0 20px;
+}
+
+.findings li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+}
+
+.findings li + li {
+  border-top: 1px solid var(--line);
+}
+
+.findings li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.findings p {
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 19px;
+  text-wrap: pretty;
+}
+
+@media (max-width: 640px) {
+  .findings li {
+    flex-wrap: wrap;
+  }
+
+  .findings li > div {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .findings li > a {
+    margin-left: 46px;
+  }
+}

@@ -1,0 +1,135 @@
+.list {
+  --columns: minmax(0, 1.25fr) 164px minmax(0, 1fr) 72px;
+}
+
+.list[data-several] {
+  --columns: minmax(0, 1.25fr) 164px minmax(0, 1fr) 72px 20px;
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: var(--columns);
+  gap: 24px;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.head {
+  height: 32px;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.head > :nth-child(4) {
+  text-align: right;
+}
+
+.row {
+  position: relative;
+  height: 57px;
+}
+
+.list > .row,
+.list li:not(:last-child) > .row {
+  border-bottom: 1px solid var(--line);
+}
+
+/* The light under a row reaches past its text, and never bends the hairlines. */
+a.row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--fill) 12% 88%, transparent);
+  opacity: 0;
+  transition: opacity 160ms var(--ease);
+}
+
+a.row:is(:hover, :focus-visible)::before {
+  opacity: 0.55;
+}
+
+a.row:focus-visible {
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+
+.recipient {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.address {
+  padding: 3px 0;
+  text-decoration: underline dashed var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 160ms var(--ease);
+}
+
+.row:hover .address {
+  text-decoration-color: var(--ink-3);
+}
+
+.more {
+  flex: none;
+  margin-left: -8px;
+  color: var(--ink-3);
+}
+
+.subject {
+  color: var(--ink-2);
+}
+
+.time {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.provider {
+  display: inline-flex;
+}
+
+@media (max-width: 860px) {
+  .head {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    height: 76px;
+    align-content: center;
+    padding: 0 4px;
+  }
+
+  .subject {
+    grid-row: 2;
+    padding-left: 46px;
+    margin-top: -6px;
+  }
+
+  .status {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .time {
+    grid-row: 2;
+    grid-column: 2;
+    font-size: 13px;
+  }
+
+  .provider {
+    display: none;
+  }
+}

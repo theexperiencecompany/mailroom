@@ -1,0 +1,14 @@
+.connections {
+  display: grid;
+  gap: 24px;
+}
+
+.add {
+  margin-top: 48px;
+}
+
+.add h2 {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+}

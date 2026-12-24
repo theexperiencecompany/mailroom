@@ -1,0 +1,75 @@
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.words {
+  flex: 1;
+  min-width: 0;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-2);
+  font-weight: 450;
+  transition: color 160ms var(--ease);
+}
+
+.back svg {
+  transition: translate 200ms var(--glide);
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.back:hover svg {
+  translate: -2px 0;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 4px;
+}
+
+.title h1 {
+  min-width: 0;
+}
+
+.controls {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .words {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .controls {
+    margin-left: auto;
+  }
+
+  .title {
+    flex-wrap: wrap;
+  }
+
+  .title h1 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+}

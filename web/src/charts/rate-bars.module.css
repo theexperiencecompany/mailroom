@@ -1,0 +1,23 @@
+.bars rect {
+  fill: var(--tone);
+  transform-origin: bottom;
+  transform-box: fill-box;
+  transition: opacity 160ms var(--ease);
+  animation: rise 620ms var(--glide) calc(var(--order) * 260ms) both;
+}
+
+.bars rect[data-dim] {
+  opacity: 0.38;
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bars rect {
+    animation: none;
+  }
+}

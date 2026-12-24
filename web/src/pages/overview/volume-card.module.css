@@ -1,0 +1,61 @@
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 20px 0 24px;
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 56px;
+}
+
+.chart {
+  padding: 36px 16px 0 24px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 20px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.legend a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--ink-2);
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+
+.legend a:hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+
+.total {
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .head {
+    flex-direction: column;
+    padding: 18px 16px 0;
+  }
+
+  .chart {
+    padding: 32px 8px 0 16px;
+  }
+}

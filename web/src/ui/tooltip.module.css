@@ -1,0 +1,24 @@
+.truncated {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.zone {
+  color: var(--ink-2);
+}
+
+.notReported {
+  color: var(--ink-3);
+  text-decoration: underline dashed var(--line-strong);
+  text-underline-offset: 3px;
+}

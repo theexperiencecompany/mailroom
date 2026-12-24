@@ -1,0 +1,45 @@
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-weight: 500;
+  transition:
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease);
+}
+
+.choice:hover {
+  border-color: var(--line-strong);
+  background: var(--fill);
+}
+
+.choice > :nth-child(2) {
+  display: grid;
+  flex: 1;
+}
+
+.choice > svg {
+  color: var(--ink-3);
+  transition: translate 200ms var(--glide);
+}
+
+.choice:hover > svg {
+  translate: 2px 0;
+}
+
+.history {
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}

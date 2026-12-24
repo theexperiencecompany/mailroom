@@ -1,0 +1,134 @@
+.frame {
+  position: relative;
+  border-radius: 12px;
+}
+
+.frame[data-opens] {
+  cursor: pointer;
+}
+
+.frame:focus-visible {
+  outline-offset: 10px;
+}
+
+.plot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+}
+
+.grid {
+  stroke: light-dark(rgb(15 20 30 / 9%), rgb(222 232 245 / 10%));
+  stroke-dasharray: 3 4;
+}
+
+.floor {
+  stroke: var(--line-strong);
+}
+
+.limit {
+  stroke: color-mix(in oklab, var(--amber) 70%, transparent);
+  stroke-dasharray: 1.5 3.5;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.tick {
+  position: absolute;
+  right: 0;
+  width: 34px;
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.date {
+  position: absolute;
+  padding-top: 12px;
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+  translate: -50% 0;
+  transition: color 120ms var(--ease);
+  pointer-events: none;
+}
+
+.date[data-active] {
+  color: var(--ink);
+}
+
+.band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    light-dark(rgb(15 20 30 / 5%), rgb(222 232 245 / 11%))
+  );
+  transform: translateX(-50%);
+}
+
+.details {
+  position: absolute;
+  z-index: 6;
+  top: 6px;
+  display: grid;
+  gap: 7px;
+  min-width: 204px;
+  padding: 12px 14px 13px 12px;
+  border-radius: 15px;
+  background: color-mix(in oklab, var(--raised) 88%, transparent);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px) saturate(1.5);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: arrive 140ms var(--ease);
+}
+
+.details strong {
+  padding: 0 0 2px 2px;
+  font-weight: 550;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink-2);
+}
+
+.key {
+  width: 3px;
+  height: 14px;
+  margin-left: 2px;
+  border-radius: 2px;
+}
+
+.value {
+  margin-left: auto;
+  padding-left: 18px;
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  min-width: 42px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}

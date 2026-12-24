@@ -1,0 +1,24 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 4px 0 10px;
+  border-radius: 10px;
+  background: var(--blue-wash);
+  color: var(--blue-ink);
+  font-size: 13px;
+}
+
+.chip button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  color: inherit;
+}
+
+.chip button:hover {
+  background: color-mix(in oklab, var(--blue-wash), var(--blue-ink) 18%);
+}

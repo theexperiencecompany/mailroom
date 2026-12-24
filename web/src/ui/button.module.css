@@ -1,0 +1,90 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    color 160ms var(--ease),
+    opacity 160ms var(--ease),
+    scale var(--move-quick) var(--ease);
+}
+
+/* A comfortable target around a 32px control. */
+.button::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.button[aria-busy="true"] {
+  opacity: 0.7;
+}
+
+.button:active:not(:disabled) {
+  scale: 0.975;
+}
+
+.square {
+  width: 32px;
+  padding: 0;
+}
+
+.solid {
+  background: var(--solid);
+  color: var(--on-solid);
+}
+
+.solid:hover:not(:disabled) {
+  background: var(--solid-hover);
+}
+
+.soft {
+  border-color: var(--edge);
+  background: var(--control);
+  color: var(--ink-2);
+}
+
+.soft:hover:not(:disabled) {
+  border-color: var(--edge-hover);
+  background: var(--control-hover);
+  color: var(--ink);
+}
+
+.ghost {
+  color: var(--ink-2);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--fill);
+  color: var(--ink);
+}
+
+.danger {
+  background: var(--red-wash);
+  color: var(--red-ink);
+}
+
+.danger:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--red-wash), var(--red) 14%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active:not(:disabled) {
+    scale: 1;
+  }
+}

@@ -1,0 +1,31 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, light-dark(#3a3e43, #2f3337), light-dark(#17181a, #0b0c0d));
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 13%),
+    inset 0 1px 0 rgb(255 255 255 / 20%);
+}
+
+.mark path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.word {
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}

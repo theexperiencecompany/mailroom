@@ -1,0 +1,47 @@
+.card {
+  padding: 16px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-right: 4px;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: #ffffff;
+  outline: 1px solid light-dark(var(--line), transparent);
+}
+
+.note {
+  padding: 14px 4px 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.code {
+  max-height: 640px;
+  margin: 0;
+  padding: 16px 18px;
+  overflow: auto;
+  border-radius: 10px;
+  background: var(--fill);
+  color: var(--ink-2);
+  font: 12px / 20px var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.missing {
+  padding: 56px 24px;
+  color: var(--ink-2);
+  text-align: center;
+  text-wrap: balance;
+}

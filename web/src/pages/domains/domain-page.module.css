@@ -1,0 +1,89 @@
+.cards {
+  display: grid;
+  gap: 24px;
+}
+
+.scales {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.note {
+  padding: 24px 0;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.placement {
+  padding: 16px 12px 4px;
+}
+
+.placement header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 0 8px;
+}
+
+.added {
+  margin-left: auto;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  margin-top: 20px;
+  padding: 0 8px;
+}
+
+.facts dt {
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.facts dd {
+  margin-top: 3px;
+}
+
+.records {
+  min-width: 860px;
+  margin-top: 20px;
+  table-layout: fixed;
+}
+
+.records th:nth-child(1),
+.records th:nth-child(5) {
+  width: 128px;
+}
+
+.records th:nth-child(2) {
+  width: 84px;
+}
+
+.records th:nth-child(3) {
+  width: 30%;
+}
+
+.type,
+.code {
+  font: 12px / 20px var(--mono);
+}
+
+.code {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .scales {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

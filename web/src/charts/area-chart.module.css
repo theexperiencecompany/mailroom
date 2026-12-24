@@ -1,0 +1,80 @@
+.reveal {
+  animation: draw 1100ms var(--glide) both;
+}
+
+.series {
+  transition: opacity 200ms var(--ease);
+}
+
+.series[data-dim] {
+  opacity: 0.16;
+}
+
+.line,
+.unfinished {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line {
+  filter: drop-shadow(
+    0 0 6px light-dark(transparent, color-mix(in oklab, currentcolor 45%, transparent))
+  );
+}
+
+.unfinished {
+  stroke-dasharray: 1 5;
+  opacity: 0.8;
+}
+
+.point {
+  fill: currentcolor;
+  stroke: var(--canvas);
+  stroke-width: 2.5;
+}
+
+.hatch {
+  stroke: var(--line);
+}
+
+.note {
+  animation: appear 300ms var(--ease) 900ms both;
+}
+
+.note circle {
+  fill: var(--red);
+  stroke: var(--canvas);
+  stroke-width: 2;
+}
+
+.note text {
+  fill: var(--red-ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(-30px 100% -10px 0);
+  }
+
+  to {
+    clip-path: inset(-30px -10px -10px 0);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .note {
+    animation: none;
+  }
+}

@@ -1,0 +1,24 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.results {
+  margin-top: 24px;
+  transition:
+    opacity 150ms var(--ease),
+    filter 150ms var(--ease);
+}
+
+.results[data-stale] {
+  opacity: 0.5;
+  filter: saturate(0);
+}

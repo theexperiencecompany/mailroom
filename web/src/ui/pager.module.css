@@ -1,0 +1,14 @@
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  margin-top: 20px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
