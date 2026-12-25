@@ -1,3 +1,4 @@
+import type { Desk } from "./broadcasts/desk.ts";
 import type { Db } from "./db/open.ts";
 import type { Fetch } from "./providers/transport.ts";
 import { SyncEngine } from "./sync/engine.ts";
@@ -9,6 +10,8 @@ export interface Workspace {
   db: Db;
   vault: Vault;
   engine: SyncEngine;
+  /** What broadcasts need; null when no service sends them. */
+  desk: Desk | null;
 }
 
 export function createWorkspace(options: {
@@ -16,9 +19,10 @@ export function createWorkspace(options: {
   db: Db;
   vault: Vault;
   fetch: Fetch;
+  desk?: Desk | null;
   /** Overrides how far apart requests are spaced. */
   pace?: number;
 }): Workspace {
-  const { mode, db, vault, fetch, pace } = options;
-  return { mode, db, vault, engine: new SyncEngine({ db, vault, fetch, pace }) };
+  const { mode, db, vault, fetch, pace, desk = null } = options;
+  return { mode, db, vault, desk, engine: new SyncEngine({ db, vault, fetch, pace }) };
 }

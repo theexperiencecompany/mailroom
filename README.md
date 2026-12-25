@@ -16,6 +16,8 @@ Resend, Cloudflare and Amazon SES each have their own dashboard, count things th
 - **Sorts email into types.** Receipts, welcome emails, digests: name them once, and see how each one does. It finds subjects that look alike for you, and sorts what you already sent.
 - **Puts rates next to their limits.** Bounce and spam rates are drawn with the line where providers start to act, and a domain that was in trouble but no longer is says so.
 - **Compares block lists.** Which addresses one provider refuses to mail while another still would.
+- **Writes to many people at once.** Write a broadcast next to the email itself, pick an audience, see how many people that is, and send it with Touch ID. It goes out a little a day, and pauses itself when too many bounce. This part needs [a service that sends](#broadcasts).
+- **Works with your agent.** An MCP server lets it read results and write drafts. It cannot press Send.
 - **Checks your domains.** DNS records, tracking and health for every domain, at every provider.
 - **Works from the keyboard.** <kbd>⌘</kbd> <kbd>K</kbd> finds any email, page or action. <kbd>?</kbd> lists the rest.
 
@@ -59,11 +61,63 @@ The Amazon SES adapter is written and tested against AWS's documented formats. I
 ## Your data
 
 - **It stays on your computer.** The server only listens on `127.0.0.1` and refuses requests from other websites. There is no account, no tracking and no cloud part.
-- **Mailroom only reads.** Each adapter lists the requests it may make, and anything else is stopped before it reaches the network. It cannot send, change or delete anything at your provider.
+- **Mailroom only reads your providers.** Each adapter lists the requests it may make, and anything else is stopped before it reaches the network. It cannot send, change or delete anything there. Broadcasts are sent by your own service, and only after your finger.
 - **Keys are encrypted** and never reach the browser or a log. On macOS the master key is in the Keychain. On other systems it is `data/master.key`, which only your user can read.
 - **Looking is not opening.** A preview loads nothing from the internet, so it never counts as an open.
 
 Everything is in `data/mailroom.db`. Copy the folder to back it up, or delete it to start again. `MAILROOM_DATA` moves the folder and `MAILROOM_PORT` changes the port.
+
+## Broadcasts
+
+Mailroom does not hold your contacts and does not send. Your own service does, because it already knows who your users are, who opted out and what else is going out today. Mailroom is where you write, check, approve and watch.
+
+Give it the service's address and a key, and say who the email is from in `data/brand.json`:
+
+```sh
+MAILROOM_BROADCASTS_URL=https://api.example.com/v1
+MAILROOM_BROADCASTS_TOKEN=a-long-random-key
+```
+
+```json
+{
+  "name": "Tidewater",
+  "address": "Tidewater Ltd, 4 Harbour Row, Fernmouth",
+  "logo": "https://tidewater.example/logo.png",
+  "site": "https://tidewater.example",
+  "color": "#0f6fde"
+}
+```
+
+The address goes at the end of every broadcast, as the law in most countries asks. `logo` can be left out.
+
+The service answers these, in JSON, to requests that carry the key as `X-Mailroom-Token`. The shapes are in [`shared/broadcasts.ts`](shared/broadcasts.ts), and [`server/demo/broadcasts.ts`](server/demo/broadcasts.ts) is a small one to copy.
+
+| Request                                          | What it does                                                    |
+| ------------------------------------------------ | --------------------------------------------------------------- |
+| `GET`, `POST /audiences`                         | Lists or saves audiences. An audience is a rule, not a list.    |
+| `POST /audiences/count`                          | Says how many people a rule reaches now.                        |
+| `PUT`, `DELETE /audiences/:id`                   | Changes or deletes one.                                         |
+| `GET`, `POST /broadcasts`                        | Lists broadcasts, or saves a draft.                             |
+| `GET`, `PUT`, `DELETE /broadcasts/:id`           | Reads, changes or deletes one. Only a draft can change.         |
+| `POST /broadcasts/:id/test`                      | Sends it to your test accounts. Returns their addresses.        |
+| `POST /broadcasts/:id/send`                      | Starts sending, if the audience is still about `people` strong. |
+| `POST /broadcasts/:id/pause`, `resume`, `cancel` | Holds it, carries on, or stops it for good.                     |
+
+The `html` it gets holds `{{name}}` and `{{unsubscribe_url}}`, for the service to fill in for each reader. When it refuses something, the `message` it answers with is shown as it is.
+
+**Only a person can send.** Mailroom has no login, so sending, and carrying on after a pause, ask for a passkey such as Touch ID. The first one you set up is the only one. It approves one broadcast, as it reads at that moment, for the number of people you were shown.
+
+**It stops itself.** After 200 emails, Mailroom pauses a broadcast once 4% bounced or 0.08% of readers marked it as spam. That is where providers step in.
+
+## Agents
+
+The MCP server is at `/mcp`:
+
+```sh
+claude mcp add --transport http mailroom http://127.0.0.1:4180/mcp
+```
+
+An agent can read how each type of email is doing, look up and save audiences, write and change drafts, send a test to your test accounts, and pause a broadcast. There is no tool to send one.
 
 ## Keep it running on a server
 

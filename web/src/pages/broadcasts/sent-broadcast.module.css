@@ -1,0 +1,67 @@
+.cards {
+  display: grid;
+  gap: 24px;
+}
+
+.notice {
+  margin: -16px 0 24px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: var(--tone-wash);
+  color: var(--tone-ink);
+  text-wrap: pretty;
+}
+
+.notice strong {
+  font-weight: 550;
+}
+
+.progress {
+  padding: 4px 20px 0;
+}
+
+.progress p {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.track {
+  height: 6px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--fill-hover);
+}
+
+.track > span {
+  display: block;
+  height: 100%;
+  min-width: 6px;
+  border-radius: 3px;
+  background: var(--tone);
+  transition: width 600ms var(--glide);
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 56px;
+  padding: 28px 20px 4px;
+}
+
+.who,
+.none {
+  padding: 16px 20px 20px;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.none {
+  padding-bottom: 0;
+}

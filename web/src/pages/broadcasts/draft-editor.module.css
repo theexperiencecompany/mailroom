@@ -1,0 +1,85 @@
+.state,
+.wrong {
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.state[data-wrong],
+.wrong {
+  color: var(--red-ink);
+}
+
+.missing {
+  margin: -16px 0 24px;
+  color: var(--ink-2);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.columns > :last-child {
+  position: sticky;
+  top: 24px;
+}
+
+.form {
+  display: grid;
+  gap: 24px;
+}
+
+.fields {
+  padding: 4px 20px 20px;
+}
+
+.audience {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.audience > :first-child {
+  max-width: none;
+  justify-content: space-between;
+}
+
+.who {
+  margin: 12px 0;
+  color: var(--ink-2);
+}
+
+.who ~ :last-child {
+  margin-top: 20px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pair > * + * {
+  margin-top: 0;
+}
+
+.half {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+@media (max-width: 1000px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .columns > :last-child {
+    position: static;
+  }
+}

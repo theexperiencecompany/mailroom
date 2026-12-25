@@ -1,0 +1,25 @@
+.dialog {
+  --dialog-width: 480px;
+  top: 18vh;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.subject {
+  margin-top: 4px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.words {
+  margin-top: 12px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}

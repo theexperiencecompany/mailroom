@@ -132,4 +132,20 @@ export const MIGRATIONS = [
   ALTER TABLE messages ADD COLUMN type_id INTEGER REFERENCES types(id) ON DELETE SET NULL;
   CREATE INDEX messages_by_type ON messages (type_id, sent_at DESC);
   `,
+  `
+  -- What proves a person pressed Send.
+  CREATE TABLE passkeys (
+    id         TEXT PRIMARY KEY,
+    public_key BLOB NOT NULL,
+    counter    INTEGER NOT NULL,
+    created_at INTEGER NOT NULL
+  ) STRICT;
+
+  -- Broadcasts Mailroom paused by itself, and why. It does this once: after that a person decides.
+  CREATE TABLE holds (
+    broadcast_id TEXT PRIMARY KEY,
+    reason       TEXT NOT NULL,
+    held_at      INTEGER NOT NULL
+  ) STRICT;
+  `,
 ];

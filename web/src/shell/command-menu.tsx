@@ -14,7 +14,7 @@ import overlay from "../ui/overlay.module.css";
 import { STATUS, STATUS_FILTER } from "../ui/status.tsx";
 import type { Tone } from "../ui/tile.tsx";
 import styles from "./command-menu.module.css";
-import { PAGES } from "./pages.ts";
+import { pagesOf } from "./pages.ts";
 
 interface Command {
   id: string;
@@ -169,7 +169,7 @@ function useCommands(
   const found = query.length > 1 && !emails.isPlaceholderData ? emails.data : undefined;
 
   const matches = ({ label }: Command) => label.toLowerCase().includes(text.toLowerCase());
-  const pages: Command[] = PAGES.map(({ path, label, icon, key }) => ({
+  const pages: Command[] = pagesOf(workspace).map(({ path, label, icon, key }) => ({
     id: path,
     label,
     icon,

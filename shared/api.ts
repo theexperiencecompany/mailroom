@@ -88,6 +88,8 @@ export interface Workspace {
   providers: ProviderInfo[];
   sendingDomains: string[];
   types: { id: number; name: string }[];
+  /** Whether this Mailroom has a service that sends broadcasts. */
+  broadcasts: boolean;
 }
 
 /** One type of email, how its mail did in the period, and what makes an email one. */

@@ -1,14 +1,7 @@
 import type { Counts, SendingDomain } from "../../../../shared/api.ts";
+import { LIMITS } from "../../../../shared/limits.ts";
 import type { Tone } from "../../ui/tile.tsx";
 
-/**
- * Where providers step in. Amazon reviews accounts from 5% bounced or 0.1% marked as spam, and
- * Resend marks 4% and 0.08% as risk. Warnings start at half of the stricter line.
- */
-export const LIMITS = {
-  bounced: { watch: 0.02, risk: 0.04 },
-  complained: { watch: 0.0004, risk: 0.0008 },
-};
 /** Below this, one bad address moves the rate too much to mean anything. */
 export const ENOUGH = 100;
 

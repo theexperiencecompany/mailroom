@@ -1,8 +1,8 @@
 import type { Capabilities, Connection, Counts } from "../../../../shared/api.ts";
 import type { StatusFilter } from "../../../../shared/filters.ts";
+import { LIMITS } from "../../../../shared/limits.ts";
 import type { Rate } from "../../charts/rate-bars.tsx";
 import type { Tone } from "../../ui/tile.tsx";
-import { LIMITS } from "../domains/health.ts";
 
 export interface RateMetric {
   id: StatusFilter;

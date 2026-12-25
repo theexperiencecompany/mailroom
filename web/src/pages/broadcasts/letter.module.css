@@ -1,0 +1,26 @@
+.card {
+  padding: 16px;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--ink-2);
+}
+
+.line strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.note {
+  padding: 14px 4px 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 16px;
+}

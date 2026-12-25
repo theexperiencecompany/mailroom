@@ -8,7 +8,7 @@ import { DEMO } from "../lib/mode.ts";
 import { Failure } from "../ui/states.tsx";
 import { CommandMenu } from "./command-menu.tsx";
 import { Notices } from "./notices.tsx";
-import { PAGES } from "./pages.ts";
+import { pagesOf } from "./pages.ts";
 import { Rail } from "./rail.tsx";
 import styles from "./shell.module.css";
 import { Shortcuts } from "./shortcuts.tsx";
@@ -24,7 +24,9 @@ export function Shell() {
 
   useKeys({
     "?": () => setShortcuts(true),
-    ...Object.fromEntries(PAGES.map(({ path, key }) => [`g ${key}`, () => navigate(linkTo(path))])),
+    ...Object.fromEntries(
+      pagesOf(workspace).map(({ path, key }) => [`g ${key}`, () => navigate(linkTo(path))]),
+    ),
   });
   useEffect(() => {
     const listen = (event: KeyboardEvent) => {
@@ -58,7 +60,7 @@ export function Shell() {
         </main>
       </div>
       <CommandMenu open={menu} onOpenChange={setMenu} workspace={workspace} />
-      <Shortcuts open={shortcuts} onOpenChange={setShortcuts} />
+      <Shortcuts open={shortcuts} onOpenChange={setShortcuts} workspace={workspace} />
       <ScrollRestoration />
     </div>
   );

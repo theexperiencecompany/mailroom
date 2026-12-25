@@ -1,0 +1,23 @@
+.table {
+  min-width: 720px;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.who {
+  color: var(--ink-2);
+}
+
+.table .who {
+  white-space: normal;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

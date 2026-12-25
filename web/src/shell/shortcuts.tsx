@@ -1,21 +1,30 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { X } from "lucide-react";
 import { useRef } from "react";
+import type { Workspace } from "../../../shared/api.ts";
 import { Button } from "../ui/button.tsx";
 import { Kbd } from "../ui/kbd.tsx";
 import overlay from "../ui/overlay.module.css";
-import { PAGES } from "./pages.ts";
+import { pagesOf } from "./pages.ts";
 import styles from "./shortcuts.module.css";
 
-const GROUPS: { name: string; keys: [string, string][] }[] = [
-  {
-    name: "Anywhere",
-    keys: [
-      ["Search or run an action", "⌘ K"],
-      ["Show these shortcuts", "?"],
-      ...PAGES.map(({ label, key }): [string, string] => [label, `G ${key.toUpperCase()}`]),
-    ],
-  },
+interface Group {
+  name: string;
+  keys: [string, string][];
+}
+
+const anywhere = (workspace: Workspace | undefined): Group => ({
+  name: "Anywhere",
+  keys: [
+    ["Search or run an action", "⌘ K"],
+    ["Show these shortcuts", "?"],
+    ...pagesOf(workspace).map(({ label, key }): [string, string] => [
+      label,
+      `G ${key.toUpperCase()}`,
+    ]),
+  ],
+});
+const GROUPS: Group[] = [
   {
     name: "In a list",
     keys: [
@@ -44,9 +53,11 @@ const GROUPS: { name: string; keys: [string, string][] }[] = [
 export function Shortcuts({
   open,
   onOpenChange,
+  workspace,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  workspace: Workspace | undefined;
 }) {
   const sheet = useRef<HTMLDivElement>(null);
   return (
@@ -70,7 +81,7 @@ export function Shortcuts({
             />
           </header>
           <div className={styles.groups}>
-            {GROUPS.map(({ name, keys }) => (
+            {[anywhere(workspace), ...GROUPS].map(({ name, keys }) => (
               <section key={name}>
                 <h3 className={styles.name}>{name}</h3>
                 <dl>

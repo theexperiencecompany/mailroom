@@ -1,6 +1,9 @@
 import type { RouteObject } from "react-router";
 import { BouncesPage } from "./pages/bounces/bounces-page.tsx";
 import { SuppressedPage } from "./pages/bounces/suppressed-page.tsx";
+import { AudiencesPage } from "./pages/broadcasts/audiences-page.tsx";
+import { BroadcastPage } from "./pages/broadcasts/broadcast-page.tsx";
+import { BroadcastsPage } from "./pages/broadcasts/broadcasts-page.tsx";
 import { DomainPage } from "./pages/domains/domain-page.tsx";
 import { DomainsPage } from "./pages/domains/domains-page.tsx";
 import { EmailPage } from "./pages/email/email-page.tsx";
@@ -20,6 +23,9 @@ export const ROUTES: RouteObject[] = [
       { index: true, element: <OverviewPage /> },
       { path: "emails", element: <EmailsPage /> },
       { path: "emails/:id", element: <EmailPage /> },
+      { path: "broadcasts", element: <BroadcastsPage /> },
+      { path: "broadcasts/audiences", element: <AudiencesPage /> },
+      { path: "broadcasts/:id", element: <BroadcastPage /> },
       { path: "types", element: <TypesPage /> },
       { path: "types/:id", element: <TypePage /> },
       { path: "bounces", element: <BouncesPage /> },

@@ -5,43 +5,8 @@
   overflow-y: auto;
 }
 
-.label {
-  display: block;
-  margin: 20px 0 6px;
-  padding: 0;
-  color: var(--ink-2);
-  font-size: 13px;
-  line-height: 18px;
-}
-
-.input {
-  width: 100%;
-  min-width: 0;
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid var(--edge);
-  border-radius: 12px;
-  background: var(--control);
-  color: var(--ink);
-  font: inherit;
-  line-height: 30px;
-  outline: none;
-  transition:
-    border-color 160ms var(--ease),
-    box-shadow 160ms var(--ease);
-}
-
-.input:hover {
-  border-color: var(--edge-hover);
-}
-
-.input:focus-visible {
-  border-color: color-mix(in oklab, var(--focus) 70%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 20%, transparent);
-}
-
-.input::placeholder {
-  color: var(--ink-3);
+.dialog form {
+  margin-top: 20px;
 }
 
 .rules {
@@ -49,10 +14,6 @@
   margin: 20px 0 0;
   padding: 0;
   border: 0;
-}
-
-.rules .label {
-  margin-top: 0;
 }
 
 .rule {
@@ -97,11 +58,6 @@
 .finds p {
   margin-bottom: 4px;
   font-weight: 500;
-}
-
-.error {
-  margin-top: 12px;
-  color: var(--red-ink);
 }
 
 .actions {

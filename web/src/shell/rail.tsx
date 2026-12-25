@@ -10,7 +10,7 @@ import type { Tone } from "../ui/tile.tsx";
 import { Tooltip } from "../ui/tooltip.tsx";
 import { connectionHealth, type Health } from "./health.ts";
 import { Logo } from "./logo.tsx";
-import { PAGES } from "./pages.ts";
+import { pagesOf } from "./pages.ts";
 import styles from "./rail.module.css";
 
 const THEME_ICON = { system: Monitor, light: Sun, dark: Moon };
@@ -48,7 +48,7 @@ export function Rail({
       </button>
 
       <nav className={styles.nav} aria-label="Pages">
-        {PAGES.map(({ path, label, icon: Icon }) => (
+        {pagesOf(workspace).map(({ path, label, icon: Icon }) => (
           <NavLink
             key={path}
             to={linkTo(path)}

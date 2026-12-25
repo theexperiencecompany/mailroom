@@ -1,6 +1,7 @@
 import { Globe } from "lucide-react";
 import { useNavigate, useParams } from "react-router";
 import type { DomainPlacement, SendingDomain } from "../../../../shared/api.ts";
+import { LIMITS } from "../../../../shared/limits.ts";
 import { useApi } from "../../lib/api.ts";
 import { useFilters } from "../../lib/filters.ts";
 import { capital, day, percent, plural } from "../../lib/format.ts";
@@ -18,7 +19,7 @@ import table from "../../ui/table.module.css";
 import { Tile, type Tone } from "../../ui/tile.tsx";
 import { Time, Tooltip, Truncated } from "../../ui/tooltip.tsx";
 import styles from "./domain-page.module.css";
-import { domainHealth, ENOUGH, LIMITS, VERDICT } from "./health.ts";
+import { domainHealth, ENOUGH, VERDICT } from "./health.ts";
 import { RateScale } from "./rate-scale.tsx";
 
 export function DomainPage() {

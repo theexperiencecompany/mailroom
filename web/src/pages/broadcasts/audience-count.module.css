@@ -1,0 +1,23 @@
+/* Always as tall as its three lines, so nothing below moves while a rule changes. */
+.count {
+  min-height: 96px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 19px;
+  text-wrap: pretty;
+  transition: opacity 150ms var(--ease);
+}
+
+.count[data-stale] {
+  opacity: 0.6;
+}
+
+.count p:first-child {
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}

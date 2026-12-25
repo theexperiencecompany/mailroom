@@ -4,6 +4,7 @@ import { openDb } from "../db/open.ts";
 import { addToType } from "../types.ts";
 import { Vault } from "../vault.ts";
 import { createWorkspace, type Workspace } from "../workspace.ts";
+import { createDemoDesk } from "./broadcasts.ts";
 import { createDemoProviders } from "./providers.ts";
 
 /** Some of the demo's mail is sorted, and the rest is left for you to try it on. */
@@ -18,11 +19,13 @@ const DEMO_TYPES = [
 
 /** A workspace with invented mail. It lives in memory and never touches the network or your data. */
 export async function createDemoWorkspace(): Promise<Workspace> {
+  const now = Date.now();
   const demo = createWorkspace({
     mode: "demo",
+    desk: await createDemoDesk(now),
     db: openDb(":memory:"),
     vault: new Vault(randomBytes(32)),
-    fetch: createDemoProviders(Date.now()),
+    fetch: createDemoProviders(now),
     pace: 0,
   });
   await connect(demo, "resend", { apiKey: "re_demo" });

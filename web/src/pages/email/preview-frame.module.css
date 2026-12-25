@@ -1,0 +1,15 @@
+.frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: #ffffff;
+  outline: 1px solid light-dark(var(--line), transparent);
+}
+
+.note {
+  padding: 14px 4px 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 16px;
+}

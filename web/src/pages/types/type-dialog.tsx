@@ -7,6 +7,7 @@ import { useApi, useSend } from "../../lib/api.ts";
 import { plural, sentence } from "../../lib/format.ts";
 import { useConnections } from "../../shell/use-connected.ts";
 import { Button } from "../../ui/button.tsx";
+import field from "../../ui/field.module.css";
 import overlay from "../../ui/overlay.module.css";
 import { Select } from "../../ui/select.tsx";
 import { Tooltip } from "../../ui/tooltip.tsx";
@@ -56,7 +57,7 @@ function TypeForm({ id, start, close }: { id?: number; start: Draft; close: () =
   const [rules, setRules] = useState(() =>
     start.rules.map((rule, index) => ({ ...rule, key: index })),
   );
-  const field = useId();
+  const nameId = useId();
   const save = useSend<Draft>(id ? "PUT" : "POST", id ? `/types/${id}` : "/types");
   const filled = rules
     .filter(({ pattern }) => pattern.trim() !== "")
@@ -73,16 +74,16 @@ function TypeForm({ id, start, close }: { id?: number; start: Draft; close: () =
 
   return (
     <form onSubmit={submit}>
-      <label className={styles.label} htmlFor={field}>
+      <label className={field.label} htmlFor={nameId}>
         Name
       </label>
       <input
-        id={field}
-        className={styles.input}
+        id={nameId}
+        className={field.input}
         value={name}
         maxLength={LONGEST_NAME}
         placeholder="Receipts"
-        list={id ? undefined : `${field}-types`}
+        list={id ? undefined : `${nameId}-types`}
         autoComplete="off"
         onChange={(event) => {
           save.reset();
@@ -90,14 +91,14 @@ function TypeForm({ id, start, close }: { id?: number; start: Draft; close: () =
         }}
       />
       {!id && (
-        <datalist id={`${field}-types`}>
+        <datalist id={`${nameId}-types`}>
           {types.map((type) => (
             <option key={type.id} value={type.name} />
           ))}
         </datalist>
       )}
       <fieldset className={styles.rules}>
-        <legend className={styles.label}>Emails where any of these fit</legend>
+        <legend className={field.label}>Emails where any of these fit</legend>
         {rules.map((rule) => (
           <div key={rule.key} className={styles.rule}>
             <Select
@@ -107,7 +108,7 @@ function TypeForm({ id, start, close }: { id?: number; start: Draft; close: () =
               onChange={(value) => change(rule.key, { field: value as RuleField })}
             />
             <input
-              className={styles.input}
+              className={field.input}
               value={rule.pattern}
               aria-label="What it has to be"
               placeholder={FIELDS.find(({ value }) => value === rule.field)?.placeholder}
@@ -146,7 +147,7 @@ function TypeForm({ id, start, close }: { id?: number; start: Draft; close: () =
       </div>
       <Finds rules={filled} />
       {save.error && (
-        <p className={styles.error} role="alert">
+        <p className={field.error} role="alert">
           {sentence(save.error.message)}
         </p>
       )}

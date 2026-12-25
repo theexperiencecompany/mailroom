@@ -18,7 +18,8 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+/** Ask the server something. Pages use the hooks below; steps that follow each other use this. */
+export async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${BASE}/api${path}`, {
@@ -42,12 +43,20 @@ export const queryClient = new QueryClient({
 });
 
 /** Read from the API. When the question changes, the old answer stays until the new one arrives. */
-export function useApi<T>(path: string, options: { enabled?: boolean } = {}) {
+export function useApi<T>(
+  path: string,
+  options: {
+    enabled?: boolean;
+    /** Read again whenever the page opens, and this often while it is open (milliseconds). */
+    every?: number;
+  } = {},
+) {
   return useQuery({
     queryKey: [path],
     queryFn: () => request<T>("GET", path),
     placeholderData: keepPreviousData,
     enabled: options.enabled ?? true,
+    ...(options.every && { staleTime: 0, refetchInterval: options.every }),
   });
 }
 
@@ -73,15 +82,16 @@ export function useFreshData(workspace: Workspace | undefined) {
   }, [client, version]);
 }
 
-/** Change something on the server, then read again whatever is on screen. */
+/** Change something on the server, then read again whatever is on screen, or only one path. */
 export function useSend<Body = void, Reply = void>(
   method: "POST" | "PUT" | "DELETE",
   path: string | ((body: Body) => string),
+  only?: string,
 ) {
   const client = useQueryClient();
   return useMutation<Reply, ApiError, Body>({
     mutationFn: (body) =>
       request<Reply>(method, typeof path === "string" ? path : path(body), body ?? undefined),
-    onSuccess: () => client.invalidateQueries(),
+    onSuccess: () => client.invalidateQueries(only ? { queryKey: [only] } : undefined),
   });
 }

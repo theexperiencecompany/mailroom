@@ -1,13 +1,13 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type { MessageDetail, Support } from "../../../../shared/api.ts";
 import { useApi } from "../../lib/api.ts";
-import { plural, sentence } from "../../lib/format.ts";
+import { sentence } from "../../lib/format.ts";
 import { Card } from "../../ui/card.tsx";
 import { CopyButton } from "../../ui/copy.tsx";
 import { Segmented } from "../../ui/segmented.tsx";
 import { Skeleton } from "../../ui/states.tsx";
 import styles from "./email-content.module.css";
-import { toPreview } from "./preview.ts";
+import { PreviewFrame } from "./preview-frame.tsx";
 
 type View = "preview" | "text" | "html";
 
@@ -68,31 +68,5 @@ function Content({ message, support }: { message: MessageDetail; support: Suppor
         </pre>
       )}
     </>
-  );
-}
-
-function PreviewFrame({ html }: { html: string }) {
-  const preview = useMemo(() => toPreview(html), [html]);
-  const [height, setHeight] = useState(420);
-  return (
-    <figure>
-      <iframe
-        title="Email preview"
-        className={styles.frame}
-        style={{ height }}
-        // No scripts, no forms, no navigation. Same origin only lets this page measure it.
-        sandbox="allow-same-origin"
-        srcDoc={preview.html}
-        onLoad={(event) => {
-          const page = event.currentTarget.contentDocument;
-          if (page) setHeight(Math.min(2400, page.documentElement.offsetHeight));
-        }}
-      />
-      {preview.blocked > 0 && (
-        <figcaption className={styles.note}>
-          {plural(preview.blocked, "picture")} not loaded, so looking here never counts as an open.
-        </figcaption>
-      )}
-    </figure>
   );
 }

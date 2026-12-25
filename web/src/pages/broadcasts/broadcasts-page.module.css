@@ -1,0 +1,24 @@
+.table {
+  min-width: 740px;
+}
+
+.table tbody :is(th, td) {
+  height: 68px;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.words {
+  display: grid;
+  width: 270px;
+}
+
+.subject {
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 18px;
+}

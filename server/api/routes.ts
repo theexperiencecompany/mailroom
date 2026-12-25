@@ -20,6 +20,7 @@ import { listSuppressions } from "../queries/suppressions.ts";
 import { typesView } from "../queries/types.ts";
 import { addToType, changeType, deleteType, listTypes, previewRules } from "../types.ts";
 import type { Workspace } from "../workspace.ts";
+import { createBroadcastApi } from "./broadcasts.ts";
 
 const credentials = z.record(z.string(), z.string());
 const connectBody = z.object({
@@ -67,6 +68,7 @@ export function createApi(workspace: Workspace): Hono {
       providers: listProviders(),
       sendingDomains: domains.map(({ name }) => name),
       types: listTypes(db),
+      broadcasts: workspace.desk !== null,
     });
   });
 
@@ -123,6 +125,8 @@ export function createApi(workspace: Workspace): Hono {
     deleteType(db, Number(c.req.param("id")));
     return c.body(null, 204);
   });
+
+  if (workspace.desk) api.route("/broadcasts", createBroadcastApi(workspace, workspace.desk));
 
   api.post("/connections", async (c) => {
     const body = connectBody.parse(await c.req.json());
