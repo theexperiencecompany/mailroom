@@ -65,7 +65,6 @@ beforeEach(() => {
     name: "Tidewater",
     address: "4 Harbour Row",
     logo: null,
-    site: "https://tidewater.demo",
     color: "#0f6fde",
   };
   const workspace = createWorkspace({

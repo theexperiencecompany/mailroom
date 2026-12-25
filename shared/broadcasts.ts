@@ -94,7 +94,6 @@ export interface Brand {
   /** The postal address the law asks for at the end of every broadcast. */
   address: string;
   logo: string | null;
-  site: string;
   color: string;
 }
 

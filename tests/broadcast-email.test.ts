@@ -6,7 +6,6 @@ const brand: Brand = {
   name: "Tidewater",
   address: "Tidewater Ltd, 4 Pier Road, Harbour",
   logo: "https://tidewater.demo/logo.png",
-  site: "https://tidewater.demo",
   color: "#0b5c6b",
 };
 const draft: EmailDraft = {

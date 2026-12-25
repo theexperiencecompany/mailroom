@@ -21,7 +21,6 @@ const BRAND: Brand = {
   name: "Tidewater",
   address: "Tidewater Ltd, 4 Harbour Row, Fernmouth",
   logo: null,
-  site: `https://${DEMO_DOMAINS.main}`,
   color: "#0f6fde",
 };
 

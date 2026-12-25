@@ -29,15 +29,12 @@ const told = (counts: Counts) =>
  * sends one or carries on a paused one, and the routes that do want a person's finger.
  */
 export function serveAgents(app: Hono, { db, desk }: Workspace, url: string): void {
-  const handler = createMcpHandler(
-    () => {
-      const server = new McpServer({ name: "mailroom", version: "1.0.0" });
-      addReading(server, db);
-      if (desk) addWriting(server, db, desk, url);
-      return server;
-    },
-    { responseMode: "json" },
-  );
+  const handler = createMcpHandler(() => {
+    const server = new McpServer({ name: "mailroom", version: "1.0.0" });
+    addReading(server, db);
+    if (desk) addWriting(server, db, desk, url);
+    return server;
+  });
   app.post("/mcp", (c) => handler.fetch(c.req.raw));
 }
 

@@ -19,7 +19,6 @@ const brandFile = z.object({
   name: z.string().min(1),
   address: z.string().min(1),
   logo: z.url().nullable().default(null),
-  site: z.url(),
   color: z.string().regex(/^#[0-9a-f]{6}$/i),
 });
 

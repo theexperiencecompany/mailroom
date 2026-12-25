@@ -84,7 +84,6 @@ MAILROOM_BROADCASTS_TOKEN=a-long-random-key
   "name": "Tidewater",
   "address": "Tidewater Ltd, 4 Harbour Row, Fernmouth",
   "logo": "https://tidewater.example/logo.png",
-  "site": "https://tidewater.example",
   "color": "#0f6fde"
 }
 ```
