@@ -7,11 +7,11 @@ import { RangePicker } from "./range-picker.tsx";
 import { Select } from "./select.tsx";
 import { Tooltip } from "./tooltip.tsx";
 
-/** Period, provider, sending domain and test mail: the filters every page shares. */
+/** Period, provider, sending domain and type: the filters every page shares. */
 export function FilterBar({ children }: { children?: React.ReactNode }) {
   const { filters, change } = useFilters();
   const { workspace } = useConnections();
-  const { connections, sendingDomains } = workspace;
+  const { connections, sendingDomains, types } = workspace;
   return (
     <>
       {children}
@@ -35,6 +35,18 @@ export function FilterBar({ children }: { children?: React.ReactNode }) {
           value={filters.sender}
           options={sendingDomains.map((name) => ({ value: name, label: name }))}
           onChange={(sender) => change({ sender })}
+        />
+      )}
+      {types.length > 0 && (
+        <Select
+          label="Type"
+          all="All types"
+          value={filters.type === null ? null : String(filters.type)}
+          options={[
+            ...types.map(({ id, name }) => ({ value: String(id), label: name })),
+            { value: "none", label: "No type yet" },
+          ]}
+          onChange={(type) => change({ type })}
         />
       )}
       <RangePicker range={filters.range} onChange={change} />

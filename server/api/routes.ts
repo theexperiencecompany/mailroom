@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import type { Workspace as WorkspaceView } from "../../shared/api.ts";
 import { parseFilters } from "../../shared/filters.ts";
+import { LONGEST_NAME, RULE_FIELDS } from "../../shared/type-rules.ts";
 import {
   connect,
   disconnect,
@@ -16,12 +17,20 @@ import { sendingDomains } from "../queries/domains.ts";
 import { getMessage, listMessages } from "../queries/messages.ts";
 import { overview } from "../queries/overview.ts";
 import { listSuppressions } from "../queries/suppressions.ts";
+import { typesView } from "../queries/types.ts";
+import { addToType, changeType, deleteType, listTypes, previewRules } from "../types.ts";
 import type { Workspace } from "../workspace.ts";
 
 const credentials = z.record(z.string(), z.string());
 const connectBody = z.object({
   provider: z.string(),
   credentials,
+});
+
+const rule = z.object({ field: z.enum(RULE_FIELDS), pattern: z.string().trim().min(1).max(500) });
+const typeBody = z.object({
+  name: z.string().trim().min(1).max(LONGEST_NAME),
+  rules: z.array(rule).min(1),
 });
 
 const suppressionReason = z.enum(["bounce", "complaint", "manual"]);
@@ -57,6 +66,7 @@ export function createApi(workspace: Workspace): Hono {
       connections: listConnections(workspace),
       providers: listProviders(),
       sendingDomains: domains.map(({ name }) => name),
+      types: listTypes(db),
     });
   });
 
@@ -88,6 +98,30 @@ export function createApi(workspace: Workspace): Hono {
         missing: c.req.query("missing") ?? null,
       }),
     );
+  });
+
+  api.get("/types", (c) => c.json(typesView(db, filters(c.req.url), Date.now())));
+
+  api.get("/types/preview", (c) =>
+    c.json(previewRules(db, z.array(rule).parse(JSON.parse(c.req.query("rules") ?? "[]")))),
+  );
+
+  api.post("/types", async (c) => {
+    const { name, rules } = typeBody.parse(await c.req.json());
+    return c.json({ id: addToType(db, name, rules) }, 201);
+  });
+
+  api.put("/types/:id", async (c) => {
+    const { name, rules } = typeBody.parse(await c.req.json());
+    const id = Number(c.req.param("id"));
+    return changeType(db, id, name, rules)
+      ? c.json({ id })
+      : c.json({ kind: "taken", message: `Another type is already called ${name}.` }, 422);
+  });
+
+  api.delete("/types/:id", (c) => {
+    deleteType(db, Number(c.req.param("id")));
+    return c.body(null, 204);
   });
 
   api.post("/connections", async (c) => {

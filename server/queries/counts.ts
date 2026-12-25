@@ -94,8 +94,12 @@ export function countBuckets(db: Db, filters: Filters, buckets: Bucket[]): Count
   return [...counted, ...complaintRows(db, filters, buckets)];
 }
 
-/** Complaints that a provider only counts by day, placed in the bucket holding that day. */
+/**
+ * Complaints that a provider only counts by day, placed in the bucket holding that day. Nobody
+ * can say which type of email they were about.
+ */
 function complaintRows(db: Db, filters: Filters, buckets: Bucket[]): CountRow[] {
+  if (filters.type !== null) return [];
   const first = buckets[0];
   const last = buckets.at(-1);
   if (!first || !last) return [];

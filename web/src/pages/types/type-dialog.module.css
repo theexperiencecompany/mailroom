@@ -1,0 +1,119 @@
+.dialog {
+  --dialog-width: 560px;
+  top: 12vh;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.label {
+  display: block;
+  margin: 20px 0 6px;
+  padding: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--control);
+  color: var(--ink);
+  font: inherit;
+  line-height: 30px;
+  outline: none;
+  transition:
+    border-color 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+
+.input:hover {
+  border-color: var(--edge-hover);
+}
+
+.input:focus-visible {
+  border-color: color-mix(in oklab, var(--focus) 70%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 20%, transparent);
+}
+
+.input::placeholder {
+  color: var(--ink-3);
+}
+
+.rules {
+  min-width: 0;
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.rules .label {
+  margin-top: 0;
+}
+
+.rule {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr) 32px;
+  gap: 8px;
+}
+
+.rule + .rule {
+  margin-top: 8px;
+}
+
+.rule > :first-child {
+  justify-content: space-between;
+}
+
+.under {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 40px 0 -8px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+/* Always as tall as three subjects, so the buttons do not move while typing. */
+.finds {
+  min-height: 108px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--fill);
+}
+
+.finds li {
+  overflow: hidden;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.finds p {
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.error {
+  margin-top: 12px;
+  color: var(--red-ink);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.actions > span {
+  margin-right: auto;
+  color: var(--ink-2);
+  font-size: 13px;
+}

@@ -30,6 +30,8 @@ export interface Filters {
   /** The domain an email was sent to. */
   recipient: string | null;
   reason: BounceReason | null;
+  /** The type of email, or "none" for those without one. */
+  type: number | "none" | null;
   /** Leave out recipients that can never receive mail. */
   hideTest: boolean;
   page: number;
@@ -39,6 +41,7 @@ export interface Filters {
 export function parseFilters(params: URLSearchParams): Filters {
   const status = params.get("status");
   const reason = params.get("reason");
+  const type = params.get("type");
   const page = Number(params.get("page"));
   return {
     range: parseRange(params),
@@ -48,6 +51,7 @@ export function parseFilters(params: URLSearchParams): Filters {
     sender: params.get("sender")?.toLowerCase() ?? null,
     recipient: params.get("recipient")?.toLowerCase() ?? null,
     reason: reason && Object.hasOwn(BOUNCE_REASONS, reason) ? (reason as BounceReason) : null,
+    type: type === "none" ? type : Number(type) || null,
     hideTest: params.get("test") === "hide",
     page: Number.isInteger(page) && page > 0 ? page : 1,
   };

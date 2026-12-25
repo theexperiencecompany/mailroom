@@ -1,0 +1,41 @@
+.page {
+  display: grid;
+  gap: 40px;
+  transition: opacity 150ms var(--ease);
+}
+
+.page[data-stale] {
+  opacity: 0.5;
+}
+
+.table {
+  min-width: 780px;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.suggestions {
+  padding: 4px 14px 10px 20px;
+}
+
+.suggestions li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 20px;
+  min-height: 52px;
+  padding: 8px 0;
+}
+
+.suggestions li + li {
+  border-top: 1px solid var(--line);
+}
+
+.found {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}

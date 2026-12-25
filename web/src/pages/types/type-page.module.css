@@ -1,0 +1,22 @@
+.none {
+  padding: 48px 0;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.rules {
+  padding: 4px 20px 12px;
+}
+
+.rules li {
+  padding: 10px 0;
+}
+
+.rules li + li {
+  border-top: 1px solid var(--line);
+}

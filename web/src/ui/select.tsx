@@ -14,7 +14,7 @@ export interface Option {
 
 const ALL = "";
 
-/** A filter. The first choice clears it, and a filter that is on looks different from one that is off. */
+/** One choice. A filter also has a first choice that clears it, and looks different while it is on. */
 export function Select({
   label,
   all,
@@ -24,8 +24,8 @@ export function Select({
 }: {
   /** What is being chosen, for screen readers. */
   label: string;
-  /** The words for no filter, such as "All providers". */
-  all: Option["label"];
+  /** The words for no filter, such as "All providers". Left out when there must be a choice. */
+  all?: Option["label"];
   value: string | null;
   options: Option[];
   onChange: (value: string | null) => void;
@@ -52,7 +52,7 @@ export function Select({
       <Base.Trigger
         aria-label={label}
         className={`${button.button} ${button.soft} ${styles.trigger}`}
-        data-active={chosen ? "" : undefined}
+        data-active={all && chosen ? "" : undefined}
       >
         {chosen?.icon}
         <span className={styles.value}>{chosen?.label ?? all}</span>
@@ -67,8 +67,12 @@ export function Select({
           data-overlay
         >
           <Base.Popup className={overlay.menu}>
-            {row({ value: ALL, label: all })}
-            <div className={overlay.separator} />
+            {all && (
+              <>
+                {row({ value: ALL, label: all })}
+                <div className={overlay.separator} />
+              </>
+            )}
             {options.map(row)}
           </Base.Popup>
         </Base.Positioner>

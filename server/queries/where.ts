@@ -46,7 +46,7 @@ export function where(filters: Filters, now: number, options: { status?: boolean
   return { sql: parts.join(" AND "), values };
 }
 
-/** The filters that also make sense outside one list: where it was sent from, and test mail. */
+/** The filters that also make sense outside one list: where it was sent from, its type, and test mail. */
 export function scope(filters: Filters): { parts: string[]; values: Value[] } {
   const parts: string[] = [];
   const values: Value[] = [];
@@ -57,6 +57,11 @@ export function scope(filters: Filters): { parts: string[]; values: Value[] } {
   if (filters.sender) {
     parts.push("sender_domain = ?");
     values.push(filters.sender);
+  }
+  if (filters.type === "none") parts.push("type_id IS NULL");
+  else if (filters.type !== null) {
+    parts.push("type_id = ?");
+    values.push(filters.type);
   }
   if (filters.hideTest) parts.push("test_recipient = 0");
   return { parts, values };

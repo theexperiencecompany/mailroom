@@ -66,7 +66,14 @@ function NothingSent() {
       action={
         <Button
           onClick={() =>
-            change({ range: "365d", from: null, to: null, connection: null, sender: null })
+            change({
+              range: "365d",
+              from: null,
+              to: null,
+              connection: null,
+              sender: null,
+              type: null,
+            })
           }
         >
           Look back 12 months

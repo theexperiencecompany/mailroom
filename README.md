@@ -13,6 +13,7 @@ Resend, Cloudflare and Amazon SES each have their own dashboard, count things th
 
 - **Says what is wrong first.** "120 of 158 bounces are test addresses", with a button that does something about it.
 - **Follows each email.** Sent, delayed, delivered, opened, clicked or bounced, with the wait between steps and the receiving server's own words when it was refused.
+- **Sorts email into types.** Receipts, welcome emails, digests: name them once, and see how each one does. It finds subjects that look alike for you, and sorts what you already sent.
 - **Puts rates next to their limits.** Bounce and spam rates are drawn with the line where providers start to act, and a domain that was in trouble but no longer is says so.
 - **Compares block lists.** Which addresses one provider refuses to mail while another still would.
 - **Checks your domains.** DNS records, tracking and health for every domain, at every provider.
@@ -22,6 +23,7 @@ Resend, Cloudflare and Amazon SES each have their own dashboard, count things th
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | ![The list of emails, each with its status, subject and provider](docs/emails.webp) | ![One bounced email: three delays, then the reason and the server's reply](docs/email.webp) |
 | ![Bounces by reason, and by domain and day](docs/bounces.webp)                      | ![A domain's health, with its DNS records at two providers](docs/domain.webp)               |
+| ![Types of email, each with its volume over time and its rates](docs/types.webp) | ![One type: how much was sent, and its bounce, spam, open and click rates](docs/type.webp) |
 
 Every name, address and number in these pictures is invented.
 

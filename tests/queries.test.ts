@@ -20,24 +20,32 @@ beforeAll(async () => {
 });
 
 describe("every number agrees with every other", () => {
-  test.each(["", "range=7d", "test=hide", "sender=tidewater.demo"])("with %j", (query) => {
-    const { totals, buckets: bars, byConnection, bounces } = overview(demo.db, filters(query), now);
-    const list = listMessages(demo.db, filters(query), now);
-    expect(totals.sent).toBe(list.total);
-    expect(totals.sent).toBeGreaterThan(100);
-    if (!query) expect(Math.min(totals.suppressed, totals.failed)).toBeGreaterThan(0);
-    for (const key of ["delivered", "opened", "clicked", "bounced", "pending"] as const) {
-      expect([key, totals[key]]).toEqual([key, list.statuses[key]]);
-    }
-    expect(list.statuses.opened + list.statuses.unopened).toBe(totals.delivered);
-    const { delivered, bounced, pending, suppressed, failed, sent } = totals;
-    expect(delivered + bounced + pending + suppressed + failed).toBe(sent);
-    expect(bars.reduce((sum, { counts }) => sum + counts.sent, 0)).toBe(sent);
-    expect(byConnection.reduce((sum, { counts }) => sum + counts.sent, 0)).toBe(sent);
-    expect(bounces.total).toBe(bounced);
-    const series = bounces.domains.flatMap((domain) => domain.series);
-    expect(series.reduce((sum, count) => sum + count, 0) + bounces.more.bounces).toBe(bounced);
-  });
+  test.each(["", "range=7d", "test=hide", "sender=tidewater.demo", "type=1", "type=none"])(
+    "with %j",
+    (query) => {
+      const {
+        totals,
+        buckets: bars,
+        byConnection,
+        bounces,
+      } = overview(demo.db, filters(query), now);
+      const list = listMessages(demo.db, filters(query), now);
+      expect(totals.sent).toBe(list.total);
+      expect(totals.sent).toBeGreaterThan(100);
+      if (!query) expect(Math.min(totals.suppressed, totals.failed)).toBeGreaterThan(0);
+      for (const key of ["delivered", "opened", "clicked", "bounced", "pending"] as const) {
+        expect([key, totals[key]]).toEqual([key, list.statuses[key]]);
+      }
+      expect(list.statuses.opened + list.statuses.unopened).toBe(totals.delivered);
+      const { delivered, bounced, pending, suppressed, failed, sent } = totals;
+      expect(delivered + bounced + pending + suppressed + failed).toBe(sent);
+      expect(bars.reduce((sum, { counts }) => sum + counts.sent, 0)).toBe(sent);
+      expect(byConnection.reduce((sum, { counts }) => sum + counts.sent, 0)).toBe(sent);
+      expect(bounces.total).toBe(bounced);
+      const series = bounces.domains.flatMap((domain) => domain.series);
+      expect(series.reduce((sum, count) => sum + count, 0) + bounces.more.bounces).toBe(bounced);
+    },
+  );
 
   test.each(STATUS_FILTERS)("choosing %s lists exactly as many as it promised", (status) => {
     const promised = listMessages(demo.db, filters(), now).statuses[status];

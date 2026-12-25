@@ -11,6 +11,7 @@ import type {
   ProviderMessage,
   ProviderSuppression,
 } from "../providers/types.ts";
+import { sortIntoTypes } from "../types.ts";
 
 /**
  * Store messages so that storing the same ones again changes nothing.
@@ -38,6 +39,7 @@ export function storeMessages(
     RETURNING id
   `);
   const statements = prepareState(db);
+  const stored: number[] = [];
 
   for (const message of messages) {
     const known = find.get(connectionId, message.providerId) as { checked_at: number } | undefined;
@@ -62,6 +64,7 @@ export function storeMessages(
       message.sentAt,
       checkedAt,
     ) as { id: number };
+    stored.push(id);
     for (const event of message.events) {
       storeEvent(statements, id, event, known?.checked_at ?? message.sentAt, checkedAt);
     }
@@ -70,6 +73,7 @@ export function storeMessages(
     }
     refreshSummary(statements, id);
   }
+  sortIntoTypes(db, stored);
 }
 
 /** Record why an email we already have bounced. */

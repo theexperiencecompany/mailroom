@@ -2,6 +2,7 @@ import type { BounceReason } from "./bounce.ts";
 import type { StatusFilter } from "./filters.ts";
 import type { Bucket, Unit } from "./range.ts";
 import type { BounceKind, EventType, Outcome } from "./status.ts";
+import type { TypeRule } from "./type-rules.ts";
 
 /** Everything the server sends to the browser. Credentials are never part of it. */
 
@@ -86,6 +87,38 @@ export interface Workspace {
   connections: Connection[];
   providers: ProviderInfo[];
   sendingDomains: string[];
+  types: { id: number; name: string }[];
+}
+
+/** One type of email, how its mail did in the period, and what makes an email one. */
+export interface EmailType {
+  id: number;
+  name: string;
+  rules: TypeRule[];
+  counts: Counts;
+  /** Emails sent per bucket. */
+  series: number[];
+}
+
+/** Emails with no type that look alike, found in all the history. */
+export interface TypeSuggestion {
+  name: string;
+  rule: TypeRule;
+  count: number;
+}
+
+export interface TypesView {
+  buckets: Bucket[];
+  types: EmailType[];
+  /** The emails in the period that have no type. */
+  unsorted: Counts;
+  suggestions: TypeSuggestion[];
+}
+
+/** What a set of rules would find, before it is saved. */
+export interface RulesPreview {
+  count: number;
+  subjects: string[];
 }
 
 export interface MessageRow {
@@ -130,6 +163,7 @@ export interface MessageDetail extends MessageRow {
   bcc: string[];
   replyTo: string[];
   tags: { name: string; value: string }[];
+  type: { id: number; name: string } | null;
   events: TimelineEvent[];
   /** The receiving server's own words, for an email that bounced. */
   bounceReply: string | null;

@@ -73,7 +73,7 @@ export function useFreshData(workspace: Workspace | undefined) {
   }, [client, version]);
 }
 
-/** Change something on the server, then read the workspace again. */
+/** Change something on the server, then read again whatever is on screen. */
 export function useSend<Body = void, Reply = void>(
   method: "POST" | "PUT" | "DELETE",
   path: string | ((body: Body) => string),
@@ -82,6 +82,6 @@ export function useSend<Body = void, Reply = void>(
   return useMutation<Reply, ApiError, Body>({
     mutationFn: (body) =>
       request<Reply>(method, typeof path === "string" ? path : path(body), body ?? undefined),
-    onSuccess: () => client.invalidateQueries({ queryKey: ["/workspace"] }),
+    onSuccess: () => client.invalidateQueries(),
   });
 }

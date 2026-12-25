@@ -1,0 +1,19 @@
+.pattern {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.field {
+  margin-right: 8px;
+  color: var(--ink-3);
+}
+
+.gap {
+  display: inline-block;
+  width: 26px;
+  height: 14px;
+  margin: 0 1px;
+  border-radius: 5px;
+  background: var(--fill-hover);
+  vertical-align: -2px;
+}

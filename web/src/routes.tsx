@@ -9,6 +9,8 @@ import { NotFound } from "./pages/not-found.tsx";
 import { OverviewPage } from "./pages/overview/overview-page.tsx";
 import { ConnectPage, ReplaceKeyPage } from "./pages/providers/connect-page.tsx";
 import { ProvidersPage } from "./pages/providers/providers-page.tsx";
+import { TypePage } from "./pages/types/type-page.tsx";
+import { TypesPage } from "./pages/types/types-page.tsx";
 import { Shell } from "./shell/shell.tsx";
 
 export const ROUTES: RouteObject[] = [
@@ -18,6 +20,8 @@ export const ROUTES: RouteObject[] = [
       { index: true, element: <OverviewPage /> },
       { path: "emails", element: <EmailsPage /> },
       { path: "emails/:id", element: <EmailPage /> },
+      { path: "types", element: <TypesPage /> },
+      { path: "types/:id", element: <TypePage /> },
       { path: "bounces", element: <BouncesPage /> },
       { path: "bounces/suppressed", element: <SuppressedPage /> },
       { path: "domains", element: <DomainsPage /> },

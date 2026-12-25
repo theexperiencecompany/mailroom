@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { createContext, useContext, useMemo } from "react";
 import { useSearchParams } from "react-router";
 import { type Filters, parseFilters } from "../../../shared/filters.ts";
 
@@ -15,6 +15,9 @@ function withParams(current: URLSearchParams, changes: Changes): URLSearchParams
   return next;
 }
 
+/** Filters a page about one thing always has, on top of the address bar. */
+export const PinnedFilters = createContext<Record<string, string>>({});
+
 /** The filters in the address bar, and the only way to change them. */
 export function useFilters(): {
   filters: Filters;
@@ -24,8 +27,11 @@ export function useFilters(): {
   /** A link to another page that keeps the period and provider being looked at. */
   linkTo: (path: string, changes?: Changes) => string;
 } {
-  const [params, setParams] = useSearchParams();
+  const [address, setParams] = useSearchParams();
+  const pinned = useContext(PinnedFilters);
   return useMemo(() => {
+    const params = new URLSearchParams(address);
+    for (const [name, value] of Object.entries(pinned)) params.set(name, value);
     const search = params.size > 0 ? `?${params}` : "";
     return {
       filters: parseFilters(params),
@@ -34,7 +40,7 @@ export function useFilters(): {
         setParams((current) => withParams(current, changes), { replace: options?.replace }),
       linkTo: (path, changes = {}) => {
         const kept = new URLSearchParams();
-        for (const name of ["range", "from", "to", "connection", "sender", "test"]) {
+        for (const name of ["range", "from", "to", "connection", "sender", "type", "test"]) {
           const value = params.get(name);
           if (value) kept.set(name, value);
         }
@@ -42,5 +48,5 @@ export function useFilters(): {
         return next.size > 0 ? `${path}?${next}` : path;
       },
     };
-  }, [params, setParams]);
+  }, [address, pinned, setParams]);
 }

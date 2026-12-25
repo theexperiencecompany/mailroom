@@ -20,6 +20,9 @@ decoration on top of it. The starting point was Resend's dashboard, which does t
 - **Rate bars** for a rate per day, with the line where providers start to act.
 - **Bounce rows**, one per domain on the same days, sized by square root so one bounce still shows
   next to a hundred. While a day is lit, the total column shows that day.
+- **Trend**: a type's volume in a table row. Each row has its own scale, because it shows when, not
+  how much. The number next to it says how much.
+- **Pattern**: a rule as people read it, with a gap where anything can go.
 - **Trail** on the email page: what happened, left to right on a dot grid, with the wait on the line.
 
 ## Rules

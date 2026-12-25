@@ -114,4 +114,22 @@ export const MIGRATIONS = [
     PRIMARY KEY (connection_id, day, domain, metric)
   ) STRICT;
   `,
+  `
+  -- What an email is, such as "Welcome". The most exact rule that fits an email gives it its type.
+  CREATE TABLE types (
+    id   INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE COLLATE NOCASE
+  ) STRICT;
+
+  CREATE TABLE type_rules (
+    type_id INTEGER NOT NULL REFERENCES types(id) ON DELETE CASCADE,
+    field   TEXT NOT NULL,
+    pattern TEXT NOT NULL,         -- as written, * for anything
+    match   TEXT NOT NULL,         -- the same as a LIKE pattern
+    PRIMARY KEY (type_id, field, pattern)
+  ) STRICT;
+
+  ALTER TABLE messages ADD COLUMN type_id INTEGER REFERENCES types(id) ON DELETE SET NULL;
+  CREATE INDEX messages_by_type ON messages (type_id, sent_at DESC);
+  `,
 ];

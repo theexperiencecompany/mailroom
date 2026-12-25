@@ -1,7 +1,8 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
 import type { ReactNode } from "react";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import type { MessageDetail } from "../../../../shared/api.ts";
+import { nameFor, shapeOf } from "../../../../shared/type-rules.ts";
 import { useApi } from "../../lib/api.ts";
 import { useFilters } from "../../lib/filters.ts";
 import { useKeys } from "../../lib/keys.ts";
@@ -12,7 +13,9 @@ import { PageHero } from "../../ui/page-hero.tsx";
 import { ProviderMark } from "../../ui/provider-mark.tsx";
 import { Empty, Failure, Skeleton } from "../../ui/states.tsx";
 import { StatusTile } from "../../ui/status.tsx";
+import table from "../../ui/table.module.css";
 import { Tooltip, Truncated } from "../../ui/tooltip.tsx";
+import { TypeDialog } from "../types/type-dialog.tsx";
 import { BounceNotice } from "./bounce-notice.tsx";
 import { EmailContent } from "./email-content.tsx";
 import styles from "./email-page.module.css";
@@ -98,6 +101,9 @@ function EmailBody({ message }: { message: MessageDetail }) {
         <Detail name="Subject">
           <Truncated text={message.subject || "No subject"} />
         </Detail>
+        <Detail name="Type">
+          <EmailTypeLink message={message} />
+        </Detail>
         {from && (
           <Detail name="Provider">
             <span className={styles.provider}>
@@ -129,6 +135,30 @@ function EmailBody({ message }: { message: MessageDetail }) {
       {message.outcome === "bounced" && <BounceNotice message={message} />}
       <EmailContent message={message} support={capabilities?.content ?? true} />
     </>
+  );
+}
+
+/** What the email is, or the way to say so for every email like it. */
+function EmailTypeLink({ message: { type, subject } }: { message: MessageDetail }) {
+  const { linkTo } = useFilters();
+  if (type) {
+    return (
+      <Link to={linkTo(`/types/${type.id}`, { type: null })} className={table.link}>
+        {type.name}
+      </Link>
+    );
+  }
+  const pattern = shapeOf(subject);
+  return (
+    <TypeDialog
+      title="What type of email is this?"
+      start={{ name: nameFor(pattern), rules: [{ field: "subject", pattern }] }}
+      trigger={
+        <button type="button" className={table.link}>
+          Choose a type
+        </button>
+      }
+    />
   );
 }
 

@@ -89,7 +89,7 @@ function NoEmails() {
       </Empty>
     );
   }
-  const clear = { q: null, status: null, connection: null, sender: null };
+  const clear = { q: null, status: null, connection: null, sender: null, type: null };
   const more = { recipient: null, reason: null, test: null };
   return (
     <Empty

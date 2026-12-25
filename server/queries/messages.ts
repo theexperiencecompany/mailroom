@@ -23,6 +23,7 @@ interface Stored {
   bounce_kind: BounceKind | null;
   bounce_reason: BounceReason | null;
   bounce_reply: string | null;
+  type_id: number | null;
 }
 
 interface Addresses {
@@ -108,6 +109,8 @@ export function getMessage(
     // Providers that report each recipient separately have the address after the id.
     providerId: row.provider_id.split(" ")[0] ?? row.provider_id,
     tags: JSON.parse(row.tags) as { name: string; value: string }[],
+    type: (db.prepare("SELECT id, name FROM types WHERE id = ?").get(row.type_id) ??
+      null) as MessageDetail["type"],
     events: timeline(db, row.id),
     bounceReply: row.bounce_reply,
     newer: neighbour(">", "ASC"),
