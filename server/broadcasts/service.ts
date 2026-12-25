@@ -72,8 +72,9 @@ export class BroadcastService {
     this.#ask<BroadcastDetail>("PUT", `/broadcasts/${id}`, change);
   delete = (id: string) => this.#ask<void>("DELETE", `/broadcasts/${id}`);
   test = (id: string) => this.#ask<string[]>("POST", `/broadcasts/${id}/test`);
-  send = (id: string, people: number) =>
-    this.#ask<BroadcastDetail>("POST", `/broadcasts/${id}/send`, { people });
+  /** Send exactly the draft that was read: the service refuses it if it changed since. */
+  send = ({ id, updated_at }: BroadcastDetail, people: number) =>
+    this.#ask<BroadcastDetail>("POST", `/broadcasts/${id}/send`, { people, updated_at });
   move = (id: string, to: "pause" | "resume" | "cancel") =>
     this.#ask<BroadcastDetail>("POST", `/broadcasts/${id}/${to}`);
 }

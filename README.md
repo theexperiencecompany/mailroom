@@ -92,16 +92,16 @@ The address goes at the end of every broadcast, as the law in most countries ask
 
 The service answers these, in JSON, to requests that carry the key as `X-Mailroom-Token`. The shapes are in [`shared/broadcasts.ts`](shared/broadcasts.ts), and [`server/demo/broadcasts.ts`](server/demo/broadcasts.ts) is a small one to copy.
 
-| Request                                          | What it does                                                    |
-| ------------------------------------------------ | --------------------------------------------------------------- |
-| `GET`, `POST /audiences`                         | Lists or saves audiences. An audience is a rule, not a list.    |
-| `POST /audiences/count`                          | Says how many people a rule reaches now.                        |
-| `PUT`, `DELETE /audiences/:id`                   | Changes or deletes one.                                         |
-| `GET`, `POST /broadcasts`                        | Lists broadcasts, or saves a draft.                             |
-| `GET`, `PUT`, `DELETE /broadcasts/:id`           | Reads, changes or deletes one. Only a draft can change.         |
-| `POST /broadcasts/:id/test`                      | Sends it to your test accounts. Returns their addresses.        |
-| `POST /broadcasts/:id/send`                      | Starts sending, if the audience is still about `people` strong. |
-| `POST /broadcasts/:id/pause`, `resume`, `cancel` | Holds it, carries on, or stops it for good.                     |
+| Request                                          | What it does                                                                                          |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `GET`, `POST /audiences`                         | Lists or saves audiences. An audience is a rule, not a list.                                          |
+| `POST /audiences/count`                          | Says how many people a rule reaches now.                                                              |
+| `PUT`, `DELETE /audiences/:id`                   | Changes or deletes one.                                                                               |
+| `GET`, `POST /broadcasts`                        | Lists broadcasts, or saves a draft.                                                                   |
+| `GET`, `PUT`, `DELETE /broadcasts/:id`           | Reads, changes or deletes one. Only a draft can change.                                               |
+| `POST /broadcasts/:id/test`                      | Sends it to your test accounts. Returns their addresses.                                              |
+| `POST /broadcasts/:id/send`                      | Starts sending, if the audience is still about `people` strong and `updated_at` is still the draft's. |
+| `POST /broadcasts/:id/pause`, `resume`, `cancel` | Holds it, carries on, or stops it for good.                                                           |
 
 The `html` it gets holds `{{name}}` and `{{unsubscribe_url}}`, for the service to fill in for each reader. When it refuses something, the `message` it answers with is shown as it is.
 

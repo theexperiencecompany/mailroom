@@ -103,7 +103,7 @@ export function createBroadcastApi({ db }: Workspace, desk: Desk): Hono {
     const { people: count } = people.parse(await c.req.json());
     const broadcast = await service.broadcast(c.req.param("id"));
     await approved(c, sending(broadcast, count));
-    return c.json(view(await service.send(broadcast.id, count)));
+    return c.json(view(await service.send(broadcast, count)));
   });
   api.post("/:id/resume/ask", async (c) =>
     c.json(passkeys && (await passkeys.askFor(resuming(c.req.param("id"))))),

@@ -104,6 +104,10 @@ describe("sending", () => {
     const answer = finger.approve(await ask(100));
     expect((await call("POST", "/b1/send", { people: 100, answer })).status).toBe(200);
     expect(reached("/broadcasts/b1/send")).toBe(1);
+    expect(JSON.parse(remote.requests.at(-1)?.body ?? "")).toEqual({
+      people: 100,
+      updated_at: broadcast.updated_at,
+    });
     expect((await call("POST", "/b1/send", { people: 100, answer })).status).toBe(403);
     expect(reached("/broadcasts/b1/send")).toBe(1);
   });
