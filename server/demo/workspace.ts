@@ -6,6 +6,7 @@ import { Vault } from "../vault.ts";
 import { createWorkspace, type Workspace } from "../workspace.ts";
 import { createDemoDesk } from "./broadcasts.ts";
 import { createDemoProviders } from "./providers.ts";
+import { createDemoVisits } from "./visits.ts";
 
 /** Some of the demo's mail is sorted, and the rest is left for you to try it on. */
 const DEMO_TYPES = [
@@ -23,6 +24,7 @@ export async function createDemoWorkspace(): Promise<Workspace> {
   const demo = createWorkspace({
     mode: "demo",
     desk: await createDemoDesk(now),
+    visits: createDemoVisits(now),
     db: openDb(":memory:"),
     vault: new Vault(randomBytes(32)),
     fetch: createDemoProviders(now),

@@ -109,6 +109,30 @@ The `html` it gets holds `{{name}}` and `{{unsubscribe_url}}`, for the service t
 
 **It stops itself.** After 200 emails, Mailroom pauses a broadcast once 4% bounced or 0.08% of readers marked it as spam. That is where providers step in.
 
+## Visits
+
+An open says little, because some mail apps open everything by themselves, and Cloudflare reports none. A visit says more: someone followed a link in the email to your site. If your site tells [PostHog](https://posthog.com) about those visits, Mailroom can show them next to each type.
+
+Give it a personal API key that has only the Query Read scope, and describe the event in `data/visits.json`:
+
+```sh
+MAILROOM_POSTHOG_KEY=phx_...
+```
+
+```json
+{
+  "host": "https://us.posthog.com",
+  "project": 1,
+  "event": "email_visit",
+  "campaign": "utm_campaign",
+  "content": "utm_content",
+  "since": "2026-12-01",
+  "types": { "Welcome": "welcome", "Trial ending": "trial/last_day" }
+}
+```
+
+`campaign` and `content` are the event's properties that say which email it was. `types` names your types as they are called in Mailroom, and `content` can be left out. `since` is the first day you counted.
+
 ## Agents
 
 The MCP server is at `/mcp`:

@@ -1,14 +1,11 @@
-import type { CSSProperties } from "react";
 import { count, percent } from "../lib/format.ts";
 import type { Tone } from "../ui/tile.tsx";
+import { Bars } from "./bars.tsx";
 import { DetailRow, Frame, inSlots } from "./frame.tsx";
 import { rateScale } from "./plot.ts";
-import styles from "./rate-bars.module.css";
 import type { Axis } from "./timeline.tsx";
 
 const HEIGHT = 176;
-const THINNEST = 2;
-const THICKEST = 6;
 
 export interface Rate {
   part: number;
@@ -58,31 +55,7 @@ export function RateBars({
         );
       }}
     >
-      {({ width, height, y }) => {
-        const slot = width / rates.length;
-        const thick = Math.min(THICKEST, Math.max(THINNEST, Math.round(slot * 0.2)));
-        return (
-          <g data-tone={tone} className={styles.bars}>
-            {rates.map((rate, index) => {
-              const top = Math.min(y(share(rate)), height - 2);
-              return (
-                rate.part > 0 && (
-                  <rect
-                    key={axis.buckets[index]?.start}
-                    x={inSlots(index, rates.length) * width - thick / 2}
-                    y={top}
-                    width={thick}
-                    height={height - top}
-                    rx={thick / 2}
-                    style={{ "--order": index / rates.length } as CSSProperties}
-                    data-dim={(axis.active !== null && axis.active !== index) || undefined}
-                  />
-                )
-              );
-            })}
-          </g>
-        );
-      }}
+      {(plot) => <Bars axis={axis} tone={tone} values={rates.map(share)} {...plot} />}
     </Frame>
   );
 }

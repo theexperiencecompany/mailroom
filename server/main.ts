@@ -10,6 +10,7 @@ import { createDemoWorkspace } from "./demo/workspace.ts";
 import { guard } from "./guard.ts";
 import { serveAgents } from "./mcp.ts";
 import { masterKey, Vault } from "./vault.ts";
+import { openVisits } from "./visits.ts";
 import { serveBuild, serveSource } from "./web.ts";
 import { createWorkspace } from "./workspace.ts";
 
@@ -25,6 +26,7 @@ const live = createWorkspace({
   mode: "live",
   db,
   desk: openDesk({ db, data: DATA, origin: ORIGIN, fetch, env: process.env }),
+  visits: openVisits({ data: DATA, fetch, env: process.env }),
   vault: new Vault(masterKey(DATA)),
   fetch: (request) => fetch(request),
 });

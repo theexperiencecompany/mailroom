@@ -90,6 +90,8 @@ export interface Workspace {
   types: { id: number; name: string }[];
   /** Whether this Mailroom has a service that sends broadcasts. */
   broadcasts: boolean;
+  /** Whether it can count the visits emails bring. */
+  visits: boolean;
 }
 
 /** One type of email, how its mail did in the period, and what makes an email one. */
@@ -115,6 +117,14 @@ export interface TypesView {
   /** The emails in the period that have no type. */
   unsorted: Counts;
   suggestions: TypeSuggestion[];
+}
+
+/** The visits each type's emails brought. A type that is not here has no way to be counted. */
+export interface VisitsView {
+  /** The first day visits were counted, as YYYY-MM-DD. */
+  since: string;
+  /** Visits per bucket, by the name of the type. */
+  types: Record<string, number[]>;
 }
 
 /** What a set of rules would find, before it is saved. */

@@ -12,6 +12,11 @@
   min-width: 780px;
 }
 
+.since {
+  text-decoration: underline dashed var(--line-strong);
+  text-underline-offset: 4px;
+}
+
 .name {
   display: inline-flex;
   align-items: center;

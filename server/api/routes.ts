@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import type { Workspace as WorkspaceView } from "../../shared/api.ts";
 import { parseFilters } from "../../shared/filters.ts";
+import { buckets } from "../../shared/range.ts";
 import { LONGEST_NAME, RULE_FIELDS } from "../../shared/type-rules.ts";
 import {
   connect,
@@ -19,6 +20,7 @@ import { overview } from "../queries/overview.ts";
 import { listSuppressions } from "../queries/suppressions.ts";
 import { typesView } from "../queries/types.ts";
 import { addToType, changeType, deleteType, listTypes, previewRules } from "../types.ts";
+import { VisitsError } from "../visits.ts";
 import type { Workspace } from "../workspace.ts";
 import { createBroadcastApi } from "./broadcasts.ts";
 
@@ -39,7 +41,7 @@ const suppressionReason = z.enum(["bounce", "complaint", "manual"]);
 /** The API over one workspace. The same routes serve live and demo data. */
 export function createApi(workspace: Workspace): Hono {
   const api = new Hono();
-  const { db, engine } = workspace;
+  const { db, engine, visits } = workspace;
 
   const syncInBackground = (id: string) => {
     engine.sync(id).catch((error: unknown) => {
@@ -50,6 +52,9 @@ export function createApi(workspace: Workspace): Hono {
   api.onError((error, c) => {
     if (error instanceof ProviderError) {
       return c.json({ kind: error.kind, message: error.message }, 422);
+    }
+    if (error instanceof VisitsError) {
+      return c.json({ kind: "unavailable", message: error.message }, 502);
     }
     if (error instanceof z.ZodError) {
       return c.json({ kind: "invalid", message: "That request was not understood." }, 400);
@@ -69,6 +74,7 @@ export function createApi(workspace: Workspace): Hono {
       sendingDomains: domains.map(({ name }) => name),
       types: listTypes(db),
       broadcasts: workspace.desk !== null,
+      visits: visits !== null,
     });
   });
 
@@ -103,6 +109,13 @@ export function createApi(workspace: Workspace): Hono {
   });
 
   api.get("/types", (c) => c.json(typesView(db, filters(c.req.url), Date.now())));
+
+  if (visits) {
+    api.get("/types/visits", async (c) => {
+      const now = Date.now();
+      return c.json(await visits.view(buckets(filters(c.req.url).range, now).buckets, now));
+    });
+  }
 
   api.get("/types/preview", (c) =>
     c.json(previewRules(db, z.array(rule).parse(JSON.parse(c.req.query("rules") ?? "[]")))),

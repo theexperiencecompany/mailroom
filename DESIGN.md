@@ -18,6 +18,7 @@ decoration on top of it. The starting point was Resend's dashboard, which does t
   a day lights the same day in every chart on the page, and only the chart under the pointer says more.
 - **Area chart** for how much and when. Today is dashed, because it is not over.
 - **Rate bars** for a rate per day, with the line where providers start to act.
+- **Count bars** for how many per day, when there is no rate to speak of.
 - **Bounce rows**, one per domain on the same days, sized by square root so one bounce still shows
   next to a hundred. While a day is lit, the total column shows that day.
 - **Trend**: a type's volume in a table row. Each row has its own scale, because it shows when, not

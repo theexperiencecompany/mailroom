@@ -1,6 +1,6 @@
 import { Plus, Tag } from "lucide-react";
 import { Link } from "react-router";
-import type { Counts, TypeSuggestion, TypesView } from "../../../../shared/api.ts";
+import type { Counts, TypeSuggestion, TypesView, VisitsView } from "../../../../shared/api.ts";
 import { useApi } from "../../lib/api.ts";
 import { useFilters } from "../../lib/filters.ts";
 import { count, percent, plural } from "../../lib/format.ts";
@@ -13,13 +13,14 @@ import { RangePicker } from "../../ui/range-picker.tsx";
 import { Empty, Failure, Skeleton } from "../../ui/states.tsx";
 import table from "../../ui/table.module.css";
 import { Tile } from "../../ui/tile.tsx";
-import { NotReported } from "../../ui/tooltip.tsx";
+import { NotReported, Tooltip } from "../../ui/tooltip.tsx";
 import { domainHealth, VERDICT } from "../domains/health.ts";
 import { FirstRun } from "../providers/first-run.tsx";
 import { Pattern } from "./pattern.tsx";
 import { Trend } from "./trend.tsx";
 import { TypeDialog } from "./type-dialog.tsx";
 import styles from "./types-page.module.css";
+import { countedSince } from "./visits.ts";
 
 const BLANK = { name: "", rules: [{ field: "subject" as const, pattern: "" }] };
 
@@ -68,8 +69,11 @@ export function TypesPage() {
   );
 }
 
-function TypeTable({ view: { types, unsorted } }: { view: TypesView }) {
-  const { linkTo } = useFilters();
+function TypeTable({ view: { buckets, types, unsorted } }: { view: TypesView }) {
+  const { workspace } = useConnections();
+  const { linkTo, search } = useFilters();
+  const visits = useApi<VisitsView>(`/types/visits${search}`, { enabled: workspace.visits });
+  const since = visits.data && countedSince(visits.data, buckets);
   const list = useRowKeys<HTMLTableSectionElement>();
   return (
     <div className={table.scroll}>
@@ -83,6 +87,17 @@ function TypeTable({ view: { types, unsorted } }: { view: TypesView }) {
                 {label}
               </th>
             ))}
+            {workspace.visits && (
+              <th scope="col" className={table.number}>
+                {since ? (
+                  <Tooltip content={since}>
+                    <span className={styles.since}>Visits</span>
+                  </Tooltip>
+                ) : (
+                  "Visits"
+                )}
+              </th>
+            )}
           </tr>
         </thead>
         <tbody ref={list}>
@@ -98,6 +113,11 @@ function TypeTable({ view: { types, unsorted } }: { view: TypesView }) {
                 <Trend series={series} />
               </td>
               <Numbers counts={counts} />
+              {workspace.visits && (
+                <td className={table.number}>
+                  <Visited name={name} view={visits.data} error={visits.error} />
+                </td>
+              )}
             </tr>
           ))}
           {unsorted.sent > 0 && (
@@ -110,6 +130,7 @@ function TypeTable({ view: { types, unsorted } }: { view: TypesView }) {
               </th>
               <td />
               <Numbers counts={unsorted} />
+              {workspace.visits && <td />}
             </tr>
           )}
         </tbody>
@@ -133,6 +154,21 @@ function Numbers({ counts }: { counts: Counts }) {
       <td className={table.number}>{sent > 0 && percent(bounced, sent)}</td>
     </>
   );
+}
+
+function Visited({
+  name,
+  view,
+  error,
+}: {
+  name: string;
+  view: VisitsView | undefined;
+  error: Error | null;
+}) {
+  if (!view) return error ? <NotReported reason={error.message} /> : null;
+  const series = view.types[name];
+  if (!series) return <NotReported reason="Links in these emails are not counted" />;
+  return count(series.reduce((sum, visits) => sum + visits, 0));
 }
 
 function Tracked({

@@ -25,6 +25,7 @@ import { VolumeCard } from "../overview/volume-card.tsx";
 import { Pattern } from "./pattern.tsx";
 import { TypeDialog } from "./type-dialog.tsx";
 import styles from "./type-page.module.css";
+import { VisitsCard } from "./visits-card.tsx";
 
 /** One type of email: everything here, and everything it links to, is about that type only. */
 export function TypePage() {
@@ -85,7 +86,7 @@ function TypeView({ id }: { id: number }) {
       {data && type && (
         <div className={overview.page} data-stale={isPlaceholderData || undefined}>
           <div className={overview.cards}>
-            <TypeNumbers data={data} />
+            <TypeNumbers data={data} name={type.name} />
             <Rules type={type} onDeleted={() => navigate(back)} />
           </div>
         </div>
@@ -94,7 +95,7 @@ function TypeView({ id }: { id: number }) {
   );
 }
 
-function TypeNumbers({ data }: { data: Overview }) {
+function TypeNumbers({ data, name }: { data: Overview; name: string }) {
   const { workspace } = useConnections();
   const { linkTo } = useFilters();
   const axis = useAxis(data.unit, data.buckets);
@@ -113,6 +114,7 @@ function TypeNumbers({ data }: { data: Overview }) {
           <RateCard key={metric.id} metric={metric} data={data} axis={axis} />
         ))}
       </div>
+      {workspace.visits && <VisitsCard name={name} axis={axis} />}
       {data.bounces.total > 0 && (
         <Card title="Where the bounces went">
           <BounceRows
