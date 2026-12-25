@@ -23,6 +23,9 @@ decoration on top of it. The starting point was Resend's dashboard, which does t
 - **Trend**: a type's volume in a table row. Each row has its own scale, because it shows when, not
   how much. The number next to it says how much.
 - **Pattern**: a rule as people read it, with a gap where anything can go.
+- **Letter**: a broadcast as it lands, its line in an inbox and then the email. It sits next to the
+  words while they are written, and under the results once it is sent.
+- **Field** (`ui/field.tsx`). A name, something to type in, and a hint only when the name is not enough.
 - **Trail** on the email page: what happened, left to right on a dot grid, with the wait on the line.
 
 ## Rules
@@ -33,6 +36,7 @@ decoration on top of it. The starting point was Resend's dashboard, which does t
 - **A bounce says why** in the list, instead of "Bounced" on every line.
 - **Every rate shows its two numbers.** What a provider cannot report reads "Not reported" with the
   reason on hover, and never counts as zero.
+- **Sending says the number.** The button that sends reads "Send to 989 people", never "Confirm".
 - **Previews never load anything remote,** so looking at an email cannot count as an open.
 - **Provider marks have no colour,** so they never compete with an outcome.
 

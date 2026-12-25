@@ -78,7 +78,7 @@ export function SentBroadcast({ broadcast }: { broadcast: BroadcastView }) {
           <p className={styles.who}>
             {audience && `Sent to ${audience.name}. `}
             {broadcast.skipped > 0 &&
-              `${plural(broadcast.skipped, "person", "people")} left or turned this off first, and got nothing.`}
+              `${plural(broadcast.skipped, "person", "people")} left, said no or stopped fitting the audience first, and got nothing.`}
           </p>
         </Card>
         <Letter brand={desk?.brand} subject={subject} preview={source?.preview ?? ""} html={html} />

@@ -5,6 +5,7 @@ import {
   type AudienceRule,
   CHAT_APPS,
   EVERYONE,
+  LONGEST_NAME,
   PLANS,
 } from "../../../../shared/broadcasts.ts";
 import { useSend } from "../../lib/api.ts";
@@ -77,7 +78,7 @@ function AudienceForm({
       <TextField
         label="Name"
         value={name}
-        maxLength={80}
+        maxLength={LONGEST_NAME}
         placeholder="Seen this month"
         onChange={(next) => {
           save.reset();

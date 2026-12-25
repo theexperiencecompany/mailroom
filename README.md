@@ -21,11 +21,12 @@ Resend, Cloudflare and Amazon SES each have their own dashboard, count things th
 - **Checks your domains.** DNS records, tracking and health for every domain, at every provider.
 - **Works from the keyboard.** <kbd>⌘</kbd> <kbd>K</kbd> finds any email, page or action. <kbd>?</kbd> lists the rest.
 
-|                                                                                     |                                                                                             |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| ![The list of emails, each with its status, subject and provider](docs/emails.webp) | ![One bounced email: three delays, then the reason and the server's reply](docs/email.webp) |
-| ![Bounces by reason, and by domain and day](docs/bounces.webp)                      | ![A domain's health, with its DNS records at two providers](docs/domain.webp)               |
-| ![Types of email, each with its volume over time and its rates](docs/types.webp)    | ![One type: how much was sent, and its bounce, spam, open and click rates](docs/type.webp)  |
+|                                                                                              |                                                                                             |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| ![The list of emails, each with its status, subject and provider](docs/emails.webp)          | ![One bounced email: three delays, then the reason and the server's reply](docs/email.webp) |
+| ![Bounces by reason, and by domain and day](docs/bounces.webp)                               | ![A domain's health, with its DNS records at two providers](docs/domain.webp)               |
+| ![Types of email, each with its volume over time and its rates](docs/types.webp)             | ![One type: how much was sent, and its bounce, spam, open and click rates](docs/type.webp)  |
+| ![Writing a broadcast: who gets it, what it says, and the email itself](docs/broadcast.webp) | ![A broadcast being sent: how far it got and how its emails did](docs/broadcast-sent.webp)  |
 
 Every name, address and number in these pictures is invented.
 

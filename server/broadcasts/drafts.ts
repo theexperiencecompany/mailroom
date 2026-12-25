@@ -4,6 +4,7 @@ import {
   type BroadcastView,
   CHAT_APPS,
   type DraftChange,
+  LONGEST_NAME,
   NAME_SLOT,
   PLANS,
 } from "../../shared/broadcasts.ts";
@@ -21,9 +22,12 @@ export const ruleShape = z.object({
   joined_within_days: days,
   chat_app: z.enum(CHAT_APPS).nullable(),
 });
-export const audienceShape = z.object({ name: z.string().trim().min(1).max(80), rule: ruleShape });
+export const audienceShape = z.object({
+  name: z.string().trim().min(1).max(LONGEST_NAME),
+  rule: ruleShape,
+});
 export const draftShape = z.object({
-  name: z.string().trim().min(1, "Give it a name.").max(80).optional(),
+  name: z.string().trim().min(1, "Give it a name.").max(LONGEST_NAME).optional(),
   subject: z
     .string()
     .trim()

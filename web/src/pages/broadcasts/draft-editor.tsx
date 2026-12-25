@@ -4,6 +4,7 @@ import {
   type Audience,
   type BroadcastView,
   type DeskView,
+  LONGEST_NAME,
   NAME_SLOT,
 } from "../../../../shared/broadcasts.ts";
 import { useApi, useSend } from "../../lib/api.ts";
@@ -127,7 +128,7 @@ function WordFields({ draft }: { draft: Draft }) {
       <TextField
         label="Name"
         value={draft.name}
-        maxLength={80}
+        maxLength={LONGEST_NAME}
         hint="Only you see this."
         onChange={(name) => change({ name })}
       />

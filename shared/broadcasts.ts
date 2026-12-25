@@ -107,5 +107,7 @@ export interface DeskView {
   ready: boolean;
 }
 
+/** The longest name of a broadcast or an audience. */
+export const LONGEST_NAME = 50;
 export const NAME_SLOT = "{{name}}";
 export const UNSUBSCRIBE_SLOT = "{{unsubscribe_url}}";
