@@ -1,2 +1,5 @@
 allowBuilds:
   esbuild: false
+# react-email's plain-text helper pulls in an old one with six advisories.
+overrides:
+  domutils: ^4.1.0
